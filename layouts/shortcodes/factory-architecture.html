@@ -1,17 +1,31 @@
-{{ with .Page.Params.architecture }}
+{{ with $map := .Page.Params.architecture }}
 <figure class="factory-map">
   <figcaption>{{ .caption }}</figcaption>
-  {{ range $stage := .stages }}
-    <div class="factory-zone">
-      <strong class="factory-place">{{ .place }}</strong>
-      <div class="factory-route">
-        {{ range $index, $node := .nodes }}
-          {{ if $index }}<span aria-hidden="true" class="factory-arrow">{{ if $stage.bidirectional }}⇄{{ else }}→{{ end }}</span>{{ end }}
-          <div class="factory-node"><strong>{{ index $node 0 }}</strong><span>{{ index $node 1 }}</span></div>
-        {{ end }}
+  <div class="factory-intro">{{ .intro }}</div>
+  <div class="factory-routes">
+    {{ range .routes }}
+    <div class="factory-route">
+      <div class="factory-node factory-start">
+        <a href="#{{ .anchor }}">{{ .name }}</a>
+        <span>{{ $map.issue }} · <code>{{ .label }}</code></span>
+      </div>
+      <div class="factory-node factory-cluster">
+        <strong>{{ $map.cluster }}</strong>
+        <span>{{ .worker }}</span>
+        <span class="factory-output">{{ .output }}</span>
+      </div>
+      <div class="factory-node">
+        <strong>{{ $map.pull_request }}</strong>
+        <span>{{ .pr }}</span>
       </div>
     </div>
-    {{ with .handoff }}<div class="factory-handoff"><span aria-hidden="true">↓</span>{{ . }}</div>{{ end }}
-  {{ end }}
+    {{ end }}
+  </div>
+  <div class="factory-release">
+    <strong>{{ .delivery }}</strong>
+    <ol class="factory-steps">
+      {{ range .steps }}<li><strong>{{ .title }}</strong><span>{{ .text }}</span></li>{{ end }}
+    </ol>
+  </div>
 </figure>
 {{ end }}

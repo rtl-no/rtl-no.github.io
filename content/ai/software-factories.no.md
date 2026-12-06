@@ -6,28 +6,32 @@ summary: "Følg et ladetidsfilter fra produktkø til produksjon. Kodeagenten job
 last_reviewed: "6. desember 2026"
 weight: 15
 architecture:
-  caption: "Slik kommer en endring ut i produksjon"
-  stages:
-    - place: "Tildeling av oppgaven"
-      nodes:
-        - ["Utviklerens nettleser", "Her tildeler utvikleren saken"]
-        - ["Saksverktøy", "Lagrer oppgaven og akseptansekriteriene"]
-      handoff: "Tildelingen utløser en hendelse"
-    - place: "Egen agentplattform · driftet tjeneste eller teamets skymiljø"
-      nodes:
-        - ["Styringstjeneste", "Legger saken i kø og starter en agent"]
-        - ["Agent i en midlertidig VM", "Henter koden fra Git, kaller modellen og endrer koden"]
-      handoff: "Agenten sender grenen til Git og åpner et endringsforslag"
-    - place: "Versjonskontroll og kontinuerlig integrasjon"
-      bidirectional: true
-      nodes:
-        - ["Git-tjeneste", "Den kodeansvarlige gjennomgår endringen og fletter når testene er bestått"]
-        - ["CI-jobber", "Tester hver oppdatering og sender resultatet til Git. Bygger imaget etter fletting."]
-      handoff: "Containerimage identifisert med kontrollsum"
-    - place: "Kontinuerlig levering · beskyttet utrullingsjobb"
-      nodes:
-        - ["Testmiljø", "Installer imaget og test filteret"]
-        - ["Produksjon", "Rull ut samme image etter godkjenning fra den utrullingsansvarlige"]
+  caption: "To veier fra GitHub-sak 42 til produksjon"
+  intro: "En kodeansvarlig setter en etikett på saken om ladetidsfilteret. GitHub Actions sender den valgte jobben til kjørergruppen factory-agents."
+  issue: "GitHub-sak"
+  cluster: "Teamets Azure-klynge · AKS"
+  pull_request: "Endringsforslag i GitHub"
+  routes:
+    - name: "Claude Code"
+      anchor: "claude-code-github"
+      label: "agent-ready"
+      worker: "Actions Runner Controller (ARC) starter en midlertidig pod i factory-agents. Claude Code redigerer kildekoden og kaller Anthropics API."
+      output: "Arbeidsflyten sender arbeidsgrenen til GitHub og legger en lenke til et forhåndsutfylt endringsforslag i saken."
+      pr: "En kodeansvarlig følger lenken og åpner endringsforslaget mot main."
+    - name: "Codex CLI"
+      anchor: "codex-cli-github"
+      label: "codex-ready"
+      worker: "ARC starter en midlertidig pod i factory-agents. Codex CLI redigerer kildekoden og kaller OpenAIs API."
+      output: "Agentjobben laster opp en patchfil med endringene i src/ og tests/."
+      pr: "En egen jobb hos GitHub legger på patchen og bruker et GitHub App-token til å åpne eller oppdatere endringsforslaget mot main."
+  delivery: "Felles CI/CD etter at endringsforslaget er åpnet"
+  steps:
+    - title: "GitHub Actions · PR-kontroller"
+      text: "En ny kjører hos GitHub kjører catalogue-tests. En utvikler gjennomgår endringene og fletter."
+    - title: "Bygg og testmiljø"
+      text: "Flettingen til main utløser ett imagebygg. Utrullingsjobben tester imaget i en Azure Container App i testmiljøet."
+    - title: "Produksjon"
+      text: "Den utrullingsansvarlige godkjenner versjonen. Utrullingsjobben bruker imaget med samme kontrollsum i produksjonens Container App."
 official_sources:
   - name: "GitHub Copilot i skyen"
     description: "Sammenhengen mellom klienten, agentøkten og miljøet der agenten kjører."

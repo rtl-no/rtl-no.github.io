@@ -6,28 +6,32 @@ summary: "Follow a charging-time filter from backlog to production. The coding a
 last_reviewed: "6 December 2026"
 weight: 15
 architecture:
-  caption: "How a change reaches production"
-  stages:
-    - place: "Task assignment"
-      nodes:
-        - ["Developer’s browser", "Assigns the issue"]
-        - ["Issue tracker", "Records the task and acceptance criteria"]
-      handoff: "Assignment event"
-    - place: "Remote agent platform · hosted service or team cloud"
-      nodes:
-        - ["Job controller", "Queues the issue and starts a worker"]
-        - ["Agent inside a disposable VM", "Checks out Git, calls the model and edits code"]
-      handoff: "Worker pushes a branch and opens a pull request"
-    - place: "Source control and continuous integration"
-      bidirectional: true
-      nodes:
-        - ["Git host", "A maintainer reviews the diff and merges after checks pass"]
-        - ["CI runners", "Test each update and report results to Git. Build the image after merge."]
-      handoff: "Release image identified by digest"
-    - place: "Continuous delivery · protected deployment job"
-      nodes:
-        - ["Staging", "Deploy the image and test the filter"]
-        - ["Production", "Promote the same image after release-owner approval"]
+  caption: "Two routes from GitHub issue #42 to production"
+  intro: "A maintainer labels the charging-filter issue. GitHub Actions sends the selected job to the factory-agents runner pool."
+  issue: "GitHub issue"
+  cluster: "Team’s Azure cluster · AKS"
+  pull_request: "Pull request on GitHub"
+  routes:
+    - name: "Claude Code"
+      anchor: "claude-code-github"
+      label: "agent-ready"
+      worker: "Actions Runner Controller (ARC) starts a disposable factory-agents pod. Claude Code edits the checkout and calls the Anthropic API."
+      output: "The action pushes a task branch and posts a prefilled PR link on the issue."
+      pr: "A maintainer follows the link and opens the PR against main."
+    - name: "Codex CLI"
+      anchor: "codex-cli-github"
+      label: "codex-ready"
+      worker: "ARC starts a disposable factory-agents pod. Codex CLI edits the checkout and calls the OpenAI API."
+      output: "The worker uploads a patch containing changes under src/ and tests/."
+      pr: "A separate GitHub-hosted job applies the patch and uses a GitHub App token to open or update the PR against main."
+  delivery: "Shared CI/CD after the PR opens"
+  steps:
+    - title: "GitHub Actions · PR checks"
+      text: "A fresh GitHub-hosted runner runs catalogue-tests. A reviewer checks the diff and merges."
+    - title: "Build and stage"
+      text: "The merge to main triggers one image build. The release workflow tests that image in an Azure Container App in staging."
+    - title: "Production"
+      text: "A release owner approves promotion. The deployment job rolls out the same image digest to the production Container App."
 official_sources:
   - name: "GitHub Copilot in the cloud"
     description: "How the client, agent session and remote execution environment fit together."
