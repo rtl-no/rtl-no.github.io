@@ -1,5 +1,7 @@
 # Azure runners for Claude Code and Codex CLI
 
+[Norsk veiledning (bokmål)](README.no.md)
+
 Use this starter in a private GitHub organization repository. A maintainer labels an issue to start one coding agent on an ephemeral Azure Kubernetes Service (AKS) pod. GitHub-hosted jobs handle the Codex pull request and the shared CI checks. Each agent calls its provider's model API.
 
 The bundle assumes an existing development AKS cluster with Linux x64 nodes, an Azure Container Registry (ACR), and a Node.js application with a lockfile, an `npm test` script, and tracked files under `src/` and `tests/`. Adapt those paths and the CI commands for your application. The commands below use Bash, Azure CLI, Helm and kubectl. Run them from the extracted starter directory.
