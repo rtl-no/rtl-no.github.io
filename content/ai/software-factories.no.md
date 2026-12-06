@@ -151,6 +151,52 @@ az containerapp update --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" --image "$IMAGE_REF"
 ```
 
+## Kjør Claude Code i eget skymiljø {#claude-code-github}
+
+For den samme saken om ladetidsfilteret kan teamet kjøre **selve Claude Code** i kjørergruppen `factory-agents` i sitt eget Azure-abonnement. GitHub lagrer saken, fordeler Actions-jobben og håndterer endringsforslaget. Anthropics GitHub Action starter kommandolinjeverktøyet Claude Code i en ny AKS-pod der kildekoden er sjekket ut. Agenten redigerer filer og kjører verktøy i poden. Instruksjonene og kodeutdragene som verktøyet sender til modellen, går til Anthropics API.
+
+### Koble repoet til agentens kjøremiljø
+
+1. Registrer den private kjørergruppen som vist i [AKS-oppsettet ovenfor](#azure-github). Denne arbeidsflyten bruker gruppen direkte og fungerer uavhengig av Copilot. Åpne for utgående trafikk til GitHub, kildene der arbeidsflyten henter verktøy og pakker, og `api.anthropic.com`.
+2. Installer **Claude GitHub App** på katalogrepoet. Opprett GitHub Actions-miljøet `claude-agent`, begrens det til `main` og lagre teamets API-nøkkel der som `ANTHROPIC_API_KEY`. Arbeidsflyten bruker GitHub OIDC til å få et tilgangstoken for GitHub-appen, slik at den kan oppdatere saken og skrive til arbeidsgrenen. API-nøkkelen brukes til modellkall. Behold produksjonstilgangen i det egne `production`-miljøet. [Anthropics oppsettsveiledning](https://github.com/anthropics/claude-code-action/blob/v1/docs/setup.md)
+3. Opprett etiketten `agent-ready` og legg filen under på `main` som `.github/workflows/claude-issue.yml`. Både jobbvilkåret og Claude-handlingen bruker samme etikett. Behold standardinnstillingen som krever skrivetilgang til repoet for å starte agenten. [Utløsere og innstillinger for arbeidsflyten](https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md)
+
+```yaml
+name: Claude on the catalogue issue
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  implement:
+    if: github.event.label.name == 'agent-ready'
+    runs-on: factory-agents
+    environment: claude-agent
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: anthropics/claude-code-action@v1
+        with:
+          label_trigger: agent-ready
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --max-turns 20
+```
+
+### Følg filteret fra sak til endringsforslag
+
+Skriv de fire forventede resultatene for ladetid i GitHub-saken. Be Claude implementere filteret og legge til regresjonstester. En kodeansvarlig sjekker kriteriene og setter på `agent-ready`. Åpne jobben i GitHub Actions for å se hvilken kjører som tok oppgaven. I Azure viser `kubectl get pods -n arc-runners -w` den midlertidige poden. Claude oppdaterer saken underveis.
+
+Når agenten har endringer å levere, lagrer arbeidsflyten dem på en arbeidsgren og legger en **lenke til et forhåndsutfylt endringsforslag** i saken. En kodeansvarlig følger lenken, legger inn `Closes #42` i beskrivelsen hvis filteret er sak 42, og åpner endringsforslaget mot `main`. Da tar den vanlige `pull_request`-arbeidsflyten over. Kontrollen `catalogue-tests` kjører i et nytt miljø hos GitHub og sjekker blant annet at bilen på 1 800 sekunder kommer med, mens den på 1 801 sekunder faller ut. [Slik håndterer Claude Code grener og endringsforslag](https://github.com/anthropics/claude-code-action/blob/v1/docs/capabilities-and-limitations.md)
+
+En utvikler gjennomgår kodeendringen og testresultatet før fletting. Flettingen lukker den tilknyttede saken og starter den eksisterende utrullingsjobben på `main`. Jobben bygger imaget, tester versjonen med samme kontrollsum i testmiljøet og venter på godkjenning for produksjon. Saken, testresultatene og utrullingsloggen er tilgjengelige i GitHub også etter at agentpoden er borte.
+
 ## Fra ønske til filter i produksjon
 
 ### 1. Avklar hva «en halvtime» betyr

@@ -151,6 +151,52 @@ az containerapp update --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" --image "$IMAGE_REF"
 ```
 
+## Run Claude Code in your own cloud {#claude-code-github}
+
+For the same charging-filter issue, the team can run **Claude Code itself** on the `factory-agents` runner pool in its Azure subscription. GitHub holds the issue, schedules the Actions job and hosts the pull request. Inside a fresh AKS pod, Anthropic’s GitHub Action starts the Claude Code CLI against the checked-out repository. File edits and tool execution happen in that pod. Prompts and the code excerpts the CLI sends for inference go to the Anthropic API.
+
+### Connect the repository to the worker
+
+1. Register the private runner pool as described in the [AKS setup above](#azure-github). This workflow uses the pool directly and works independently of Copilot. Allow outbound access to GitHub, the action’s tool and package downloads, and `api.anthropic.com`.
+2. Install the **Claude GitHub App** on the catalogue repository. Create a GitHub Actions environment named `claude-agent`, restrict it to `main` and store the team’s model credential there as `ANTHROPIC_API_KEY`. The action uses GitHub OIDC to obtain its GitHub App token for issue updates and branch changes. The API key pays for model calls. Keep the production deployment identity bound to the separate `production` environment. [Anthropic’s setup guide](https://github.com/anthropics/claude-code-action/blob/v1/docs/setup.md)
+3. Create the issue label `agent-ready` and add the following file to `main` as `.github/workflows/claude-issue.yml`. Both the job condition and the action use the same label. Keep the action’s default restriction to people with repository write access. [Action triggers and configuration](https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md)
+
+```yaml
+name: Claude on the catalogue issue
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  implement:
+    if: github.event.label.name == 'agent-ready'
+    runs-on: factory-agents
+    environment: claude-agent
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: anthropics/claude-code-action@v1
+        with:
+          label_trigger: agent-ready
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --max-turns 20
+```
+
+### Take the filter through a pull request
+
+Write the four expected charging-time results in the GitHub issue and ask Claude to implement the filter and add regression tests. A maintainer checks the criteria and applies `agent-ready`. In GitHub Actions, open the job to see which runner picked it up. In Azure, `kubectl get pods -n arc-runners -w` shows the temporary pod. Claude reports progress on the issue as it works.
+
+When there are changes, the action commits them to a task branch and posts a **prefilled pull request link** on the issue. A maintainer follows the link, adds `Closes #42` to the description if the filter is issue 42, and opens the PR against `main`. This is the handoff to the ordinary `pull_request` workflow. The `catalogue-tests` check runs on a fresh GitHub-hosted runner, including the case that accepts 1,800 seconds and rejects 1,801. [Claude Code’s branch and PR behavior](https://github.com/anthropics/claude-code-action/blob/v1/docs/capabilities-and-limitations.md)
+
+A reviewer checks the diff and the test result before merging. That merge closes the linked issue and triggers the existing release workflow on `main`. The release job builds the image, tests its digest in staging and waits for production approval. The issue, PR checks and deployment record remain available after the agent pod disappears.
+
 ## One feature from backlog to production
 
 ### 1. Agree on what “half an hour” means
