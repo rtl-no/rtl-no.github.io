@@ -52,6 +52,8 @@ In this example, the **software factory** is the set of services a team uses to 
 
 {{< factory-architecture >}}
 
+**Try the example in your own Azure cluster.** The starter includes the runner Dockerfile, Helm values, issue workflows for Claude Code and Codex CLI, and a shared PR test workflow. Start with the README for GitHub App permissions, secrets and installation commands. [Download the Azure agent starter (ZIP)](/examples/azure-agent-starter.zip)
+
 | Location | Responsibility for the filter |
 |---|---|
 | Issue tracker and Git host | Hold the acceptance criteria, source code, pull request and review decision. The developer can assign the issue and review the change in a browser. |

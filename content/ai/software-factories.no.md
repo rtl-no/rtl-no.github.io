@@ -52,6 +52,8 @@ I dette eksemplet er **programvarefabrikken** tjenestene teamet bruker for å gj
 
 {{< factory-architecture >}}
 
+**Prøv eksemplet i egen Azure-klynge.** Startpakken inneholder en Dockerfile for kjørerne, Helm-verdier, arbeidsflytene som starter Claude Code og Codex CLI fra en sak, og en felles testjobb for endringsforslag. Begynn med den engelske README-filen for installasjon, hemmeligheter og tilgang for GitHub-appene. [Last ned startpakken for Azure (ZIP)](/examples/azure-agent-starter.zip)
+
 | Sted | Ansvar for ladetidsfilteret |
 |---|---|
 | Saksverktøy og Git-tjeneste | Her ligger akseptansekriteriene, kildekoden, endringsforslaget (pull request) og godkjenningen. Utvikleren kan tildele saken og gjennomgå endringen i nettleseren. |

@@ -1,0 +1,16 @@
+# Set githubConfigUrl and the runner image when installing with Helm (README).
+githubConfigSecret: arc-github-app
+runnerGroup: factory-private
+runnerScaleSetName: factory-agents
+minRunners: 0
+maxRunners: 2
+template:
+  spec:
+    nodeSelector:
+      kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+    automountServiceAccountToken: false
+    containers:
+      - name: runner
+        image: REPLACE_WITH_ACR_IMAGE
+        command: ["/home/runner/run.sh"]
