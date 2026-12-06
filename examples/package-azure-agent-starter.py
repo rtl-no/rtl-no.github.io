@@ -17,7 +17,14 @@ def guide_workflows(language):
 def build():
     files = {
         path: (STARTER / path).read_text(encoding="utf-8")
-        for path in ("README.md", "README.no.md", "runner/Dockerfile", "runner/factory-values.yaml")
+        for path in (
+            "README.md",
+            "README.no.md",
+            "runner/Dockerfile",
+            "runner/factory-values.yaml",
+            ".github/ISSUE_TEMPLATE/charging-filter-en.md",
+            ".github/ISSUE_TEMPLATE/charging-filter-no.md",
+        )
     }
     files[".github/workflows/codex-issue.yml"] = (
         DOWNLOADS / "codex-issue.yml"

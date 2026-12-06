@@ -65,9 +65,9 @@ Se etter `factory-agents` i GitHub-organisasjonens innstillinger for Actions-kj�
 
 ## 3. Kjør den første saken
 
-Kopier filene fra `.github/workflows/` i ZIP-filen til samme sti i repoet og flett endringene til `main`. Hvis dere allerede tester endringsforslag i en arbeidsflyt, kan dere beholde kontrollene der eller legge til testjobben fra eksemplet. Krev bestått test og kodegjennomgang før fletting. Opprett etikettene `agent-ready` og `codex-ready`.
+Kopier filene fra `.github/workflows/` og `.github/ISSUE_TEMPLATE/` i ZIP-filen til de samme mappene i repoet og flett endringene til `main`. Hvis dere allerede tester endringsforslag i en arbeidsflyt, kan dere beholde kontrollene der eller legge til testjobben fra eksemplet. Krev bestått test og kodegjennomgang før fletting. Opprett etikettene `agent-ready` og `codex-ready`.
 
-Åpne en GitHub-sak med tittelen «Filtrer biler som lader fra 10 til 80 prosent på høyst 30 minutter». Be agenten legge til filteret og teste fire biler med ladetidene **1 799 sekunder, 1 800 sekunder, 1 801 sekunder og ukjent**. Med filteret på skal bare de to første bilene vises. Velg **én** av etikettene under og følg jobben i GitHub Actions. Kjør `kubectl get pods -n arc-runners -w` for å se poden starte i deres egen klynge.
+Åpne **Issues → New issue** i GitHub og velg **Ladetidsfilter (norsk bokmål)**. Den [norske saksmalen](.github/ISSUE_TEMPLATE/charging-filter-no.md) inneholder tittel, akseptansekriterier og fire testtilfeller. Les gjennom malen og opprett saken. Sett deretter **én** av etikettene i tabellen under på saken for å starte ønsket agent. Følg jobben i GitHub Actions og kjør `kubectl get pods -n arc-runners -w` for å se poden starte i klyngen.
 
 | Etikett | Arbeidsflyt | Hva skjer med endringen? |
 |---|---|---|

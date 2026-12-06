@@ -65,9 +65,9 @@ Look for `factory-agents` in the organization's Actions runner settings. Zero id
 
 ## 3. Run an issue through the factory
 
-Copy the files from the archive's `.github/workflows/` into the target repository and merge them to `main`. If the application already has a PR test workflow, keep its checks or integrate the sample CI job there. Require a passing test check and human review before merge. Create the labels `agent-ready` and `codex-ready`.
+Copy the files from the archive's `.github/workflows/` and `.github/ISSUE_TEMPLATE/` into the same directories in the target repository and merge them to `main`. If the application already has a PR test workflow, keep its checks or integrate the sample CI job there. Require a passing test check and human review before merge. Create the labels `agent-ready` and `codex-ready`.
 
-Open an issue asking for a charging-time filter that includes cars taking at most 1,800 seconds. Give four fixtures: 1,799 seconds, 1,800 seconds, 1,801 seconds and unknown. Expect only the first two with the filter on. Apply **one** label and watch the job in GitHub Actions. Run `kubectl get pods -n arc-runners -w` to see where it executes.
+In GitHub, open **Issues → New issue** and choose **Charging-time filter (English)**. The [English issue template](.github/ISSUE_TEMPLATE/charging-filter-en.md) includes the title, acceptance criteria and four test cases. Review it and create the issue. Then apply **one** label from the table below to start the agent you want to try. Follow the job in GitHub Actions and run `kubectl get pods -n arc-runners -w` to see the pod start in your cluster.
 
 | Label | Workflow | Expected handoff |
 |---|---|---|
