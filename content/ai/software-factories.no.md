@@ -62,6 +62,95 @@ I dette eksemplet er **programvarefabrikken** tjenestene teamet bruker for å gj
 3. **Gi test og utrulling hver sin identitet.** Testjobben for endringsforslaget får lese kildekode og testdata. Bare den beskyttede utrullingsjobben får produksjonsrollen. Én mulig løsning er å bruke miljøer i GitHub Actions til godkjenning og OpenID Connect (OIDC) til kortvarig tilgang til skymiljøet.
 4. **Ta vare på det neste person eller agent trenger.** Knytt jobbloggen og endringsforslaget til saken før arbeidsmiljøet slettes. En ny agent kan hente grenen og lese kommentarene. Den som gjennomgår koden, kan se nøyaktig hvilken versjon CI testet.
 
+## Eksempel: GitHub-agenter i eget Azure-abonnement {#azure-github}
+
+Bruk ladetidsfilteret som første oppgave. I eksemplet ligger bilkatalogen i et privat Node.js-repo med låsefil, testkommandoen `npm test` og en Dockerfile. Teamet har en utviklingsklynge i Azure Kubernetes Service (AKS) og har aktivert GitHub Actions og Copilot cloud agent. **Agenten henter koden, kjører kommandoer og redigerer filer i teamets AKS-klynge.** GitHub styrer økten og formidler modellkallene. CI kan fortsatt kjøre hos GitHub.
+
+### Registrer kjøremiljøet i Azure hos GitHub
+
+1. Opprett runnergruppen `factory-private` i GitHub-organisasjonen og gi bare katalogrepoet tilgang. Opprett og installer en organisasjonseid GitHub App for Actions Runner Controller (ARC). Ved registrering på organisasjonsnivå trenger appen **Self-hosted runners: read and write** på organisasjonen og **Metadata: read** på repoet. Kontrolleren bruker appens identitet til å registrere nye kjørere. Copilot får egen tilgang til arbeidsgrenen. [Autentisering for ARC](https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/authenticate-to-the-api)
+2. Koble `kubectl` og Helm til utviklingsklyngen. Opprett navnerommet `arc-runners`. Hent verdiene fra teamets hemmelighetslager og opprett en Kubernetes Secret med navnet `arc-github-app` der. Feltene er `github_app_id`, `github_app_installation_id` og `github_app_private_key`. Bare kontrolleren skal ha tilgang til privatnøkkelen. Hold den utenfor Git og podene som kjører agentene.
+3. Bruk Ubuntu x64 i et isolert utviklingsnett. Tillat utgående HTTPS til GitHub Actions, Copilot-endepunktene for abonnementet og pakkekildene bygget trenger. Blokker tilgang fra podene til produksjon og til skyens påloggingsopplysninger. Sett nettverksreglene i drift før dere slår av Copilots innebygde brannmur i repoinnstillingene, slik GitHub krever for egne kjørere. [GitHubs krav til nettverk og kjøremiljø](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment#using-self-hosted-github-actions-runners)
+
+Lagre verdiene under i `factory-values.yaml` og sett inn navnet på GitHub-organisasjonen. Oppsettet gir plass til to samtidige kjørere og lar antallet gå ned til null når køen er tom. Hver agentøkt får en ny pod på en AKS-node. I denne varianten er poden det midlertidige arbeidsmiljøet.
+
+```yaml
+githubConfigUrl: https://github.com/YOUR-ORG
+githubConfigSecret: arc-github-app
+runnerGroup: factory-private
+runnerScaleSetName: factory-agents
+minRunners: 0
+maxRunners: 2
+```
+
+Installer kontrolleren og kjørergruppen fra et skall som er koblet til AKS. De to Helm-installasjonene får hvert sitt navnerom. [Installasjonsveiledning for ARC](https://docs.github.com/en/actions/tutorials/use-actions-runner-controller/get-started)
+
+```bash
+REGISTRY=oci://ghcr.io/actions/actions-runner-controller-charts
+helm upgrade --install arc "$REGISTRY/gha-runner-scale-set-controller" \
+  --namespace arc-system --create-namespace --wait
+helm upgrade --install factory-agents "$REGISTRY/gha-runner-scale-set" \
+  --namespace arc-runners --values factory-values.yaml --wait
+```
+
+### Kjør agenten og CI i hvert sitt miljø
+
+Legg `.github/workflows/copilot-setup-steps.yml` på standardgrenen i katalogrepoet. Behold jobbnavnet i eksemplet. Verdien i `runs-on` må samsvare med `runnerScaleSetName` ovenfor. Stegene henter kode og avhengigheter før Copilot begynner på saken.
+
+```yaml
+name: Factory agent workspace
+on: workflow_dispatch
+jobs:
+  copilot-setup-steps:
+    runs-on: factory-agents
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+```
+
+Åpne en ny Copilot-oppgave under **Agents** i repoet. Velg **Actions** som kjøremiljø og be agenten implementere ladetidsfilteret med henvisning til saksnummeret. Følg kjøringen med `kubectl get pods -n arc-runners -w`. Da ser dere poden dukke opp i egen klynge, mens øktloggen i GitHub viser oppsettsstegene. Grenen og endringsforslaget ligger i GitHub også etter at ARC har fjernet poden. [Start en agentøkt med Actions](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)
+
+Legg den uavhengige testen i `.github/workflows/ci.yml`. Sett `catalogue-tests` og kodegjennomgang som krav for fletting til `main`. Med Copilots standardinnstillinger leser en kodeansvarlig først gjennom endringene og velger **Approve and run workflows**. Deretter kjører GitHub katalogtestene, inkludert de fire ladetidene, i et eget miljø med lesetilgang til repoet.
+
+```yaml
+name: Catalogue CI
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  catalogue-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+```
+
+### Rull ut samme image i test og produksjon
+
+La `push` til `main` starte arbeidsflyten for utrulling. Etter fletting sender byggejobben katalogimaget til Azure Container Registry. Jobben gir den fullstendige imagereferansen med kontrollsum som utdata, for eksempel `registry.azurecr.io/catalogue@sha256:…`. Send denne verdien videre som `IMAGE_REF` til begge utrullingsjobbene.
+
+Opprett GitHub-miljøene `staging` og `production`. Knytt hvert miljø til sin egen identitet i Microsoft Entra med føderert pålogging. Tillitsregelen må samsvare med OIDC-tokenets subjekt for repoet og miljøet. Gi byggeidentiteten skrivetilgang til registeret, hver utrullingsidentitet rett til å oppdatere sin egen Azure Container App, og hver appidentitet rett til å hente imaget. Utrullingsjobbene ber om `id-token: write` og logger på med `azure/login` og miljøets klient-ID, leier-ID og abonnements-ID. [Utrulling til Azure fra GitHub Actions](https://learn.microsoft.com/en-us/azure/container-apps/github-actions) · [GitHub OIDC for Azure](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure)
+
+Kjør kommandoen under i begge utrullingsjobbene med miljøets ressursgruppe og appnavn. Søk i testkatalogen og kontroller at bilen på 1 800 sekunder vises, og at bilen på 1 801 sekunder faller ut. La produksjonsjobben avhenge av godkjent testkjøring, begrens produksjonsmiljøet til `main` og krev godkjenning fra den utrullingsansvarlige. Sammenlign til slutt imagereferansene i de to Container Apps-revisjonene. Kontrollsummene skal være like.
+
+```bash
+az containerapp update --resource-group "$RESOURCE_GROUP" \
+  --name "$APP_NAME" --image "$IMAGE_REF"
+```
+
 ## Fra ønske til filter i produksjon
 
 ### 1. Avklar hva «en halvtime» betyr

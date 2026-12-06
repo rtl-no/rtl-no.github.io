@@ -62,6 +62,95 @@ In this example, the **software factory** is the set of services a team uses to 
 3. **Separate test and deployment identities.** Run pull request checks in an environment that can read source and test data. Give the production role only to the protected deployment job. One implementation uses GitHub Actions environments for release approval and OpenID Connect (OIDC) for short-lived cloud credentials.
 4. **Keep the handoff after the worker exits.** Link the job log and pull request to the issue, then discard the workspace. A replacement worker can check out the branch and read the review comments. A reviewer can see exactly which commit CI checked.
 
+## Worked setup: GitHub agents in your Azure subscription {#azure-github}
+
+Take the charging filter as a first job. Assume the catalogue is a private Node.js repository with a lockfile, an `npm test` script and a Dockerfile. The team has an Azure Kubernetes Service (AKS) cluster for development, GitHub Actions and Copilot cloud agent enabled. **The checkout, shell commands and edits run in your AKS cluster.** GitHub coordinates the session and provides access to the model. CI can still use GitHub-hosted runners.
+
+### Register the Azure workers with GitHub
+
+1. In the GitHub organization, create a runner group called `factory-private` and grant access only to the catalogue repository. Create and install an organization-owned GitHub App for Actions Runner Controller (ARC). For organization-level registration, grant organization **Self-hosted runners: read and write** and repository **Metadata: read**. The controller uses this identity to register workers. Copilot gets its own credential for the task branch. [ARC authentication](https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/authenticate-to-the-api)
+2. Point `kubectl` and Helm at the development cluster. Create the `arc-runners` namespace. From your secret store, populate a Kubernetes Secret named `arc-github-app` there with `github_app_id`, `github_app_installation_id` and `github_app_private_key`. Keep the key with the controller and out of runner pods and Git.
+3. Use Ubuntu x64 workers in an isolated development network. Allow outbound HTTPS to the documented GitHub Actions and Copilot endpoints for your plan and the package sources the build needs. Block access to production and cloud credentials from the pods. Apply these network rules before switching off Copilot’s integrated firewall in the repository settings, as required for self-hosted runners. [GitHub network and runner requirements](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment#using-self-hosted-github-actions-runners)
+
+Save the following as `factory-values.yaml`, substituting your GitHub organization. The pool can start two concurrent workers and keep zero idle. Each agent session gets a fresh pod on an AKS node. The pod is the disposable workspace in this implementation.
+
+```yaml
+githubConfigUrl: https://github.com/YOUR-ORG
+githubConfigSecret: arc-github-app
+runnerGroup: factory-private
+runnerScaleSetName: factory-agents
+minRunners: 0
+maxRunners: 2
+```
+
+Install the controller and the runner scale set from a shell connected to AKS. The two Helm releases go into separate namespaces. [ARC installation guide](https://docs.github.com/en/actions/tutorials/use-actions-runner-controller/get-started)
+
+```bash
+REGISTRY=oci://ghcr.io/actions/actions-runner-controller-charts
+helm upgrade --install arc "$REGISTRY/gha-runner-scale-set-controller" \
+  --namespace arc-system --create-namespace --wait
+helm upgrade --install factory-agents "$REGISTRY/gha-runner-scale-set" \
+  --namespace arc-runners --values factory-values.yaml --wait
+```
+
+### Route the agent and CI to different workers
+
+On the catalogue repository’s default branch, add `.github/workflows/copilot-setup-steps.yml`. The job name is significant. Its `runs-on` value must match the scale set registered above. The setup steps prepare the checkout before Copilot starts.
+
+```yaml
+name: Factory agent workspace
+on: workflow_dispatch
+jobs:
+  copilot-setup-steps:
+    runs-on: factory-agents
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+```
+
+Open a new Copilot task in the repository’s **Agents** tab, select **Actions** as the execution environment, and ask it to implement the charging-filter issue by number. While the session runs, `kubectl get pods -n arc-runners -w` shows the worker appear. The session log shows the setup steps. The branch and pull request remain in GitHub after ARC removes the worker. [Starting an Actions-based agent session](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)
+
+Put the independent check in `.github/workflows/ci.yml`. Require `catalogue-tests` and a human review on `main`. With Copilot’s default policy, a maintainer first inspects the diff and selects **Approve and run workflows**. The GitHub-hosted CI runner then executes the catalogue tests, including the four charging-time cases, with read-only repository access.
+
+```yaml
+name: Catalogue CI
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  catalogue-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+```
+
+### Promote one image through staging and production
+
+Use a release workflow triggered by `push` to `main`. After merge, its build job pushes the catalogue image to Azure Container Registry and records the full digest reference as a job output, for example `registry.azurecr.io/catalogue@sha256:…`. Pass that output as `IMAGE_REF` to both deployment jobs.
+
+Create `staging` and `production` GitHub environments. Bind each to its own Microsoft Entra identity using a federated credential that matches the repository’s OIDC subject for that environment. Give the build identity registry push access, each deployment identity update access to its own Azure Container App, and each app identity registry pull access. The deployment jobs request `id-token: write` and sign in with `azure/login` using the environment’s client, tenant and subscription IDs. [Azure deployment from GitHub Actions](https://learn.microsoft.com/en-us/azure/container-apps/github-actions) · [GitHub OIDC for Azure](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure)
+
+Run this command in each deployment job with that environment’s resource group and app name. In staging, query the seeded catalogue and verify that the 1,800-second car appears and the 1,801-second car does not. Make production depend on that successful job, restrict its environment to `main` and require a release owner’s approval. To verify the handoff, compare the image reference on the two resulting Container Apps revisions. The digests should match.
+
+```bash
+az containerapp update --resource-group "$RESOURCE_GROUP" \
+  --name "$APP_NAME" --image "$IMAGE_REF"
+```
+
 ## One feature from backlog to production
 
 ### 1. Agree on what “half an hour” means
