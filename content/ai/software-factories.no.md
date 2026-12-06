@@ -197,6 +197,30 @@ Når agenten har endringer å levere, lagrer arbeidsflyten dem på en arbeidsgre
 
 En utvikler gjennomgår kodeendringen og testresultatet før fletting. Flettingen lukker den tilknyttede saken og starter den eksisterende utrullingsjobben på `main`. Jobben bygger imaget, tester versjonen med samme kontrollsum i testmiljøet og venter på godkjenning for produksjon. Saken, testresultatene og utrullingsloggen er tilgjengelige i GitHub også etter at agentpoden er borte.
 
+## Kjør Codex CLI i egen Azure-klynge {#codex-cli-github}
+
+En kodeansvarlig setter GitHub-etiketten `codex-ready` på saken om ladetidsfilteret. GitHub Actions sender jobben til `factory-agents`, kjørergruppen fra [AKS-oppsettet ovenfor](#azure-github). Actions Runner Controller starter en pod i teamets Azure-abonnement. **Codex CLI leser og redigerer kildekoden i denne poden.** Verktøyet sender oppgaveteksten og relevante kodeutdrag til OpenAIs API for modellkjøring. Saken, endringsforslaget, testresultatene og utrullingshistorikken ligger i GitHub.
+
+### Klargjør agenten og jobben som åpner endringsforslaget
+
+1. Legg en fast versjon av `@openai/codex` på `PATH` i Linux-imaget for kjørerne, sammen med Git og prosjektverktøyene. Kontroller at poden støtter sandkassemodusen `workspace-write`. Tillat utgående trafikk til OpenAIs API og GitHub Actions, inkludert artefaktlageret. Legg `CODEX_API_KEY` som en hemmelighet i GitHub-miljøet `codex-agent` og begrens miljøet til `main`. [Codex CLI i automatiserte jobber](https://developers.openai.com/codex/noninteractive)
+2. Installer en egen GitHub App på katalogrepoet. Gi den **Read and write** for **Contents** og **Pull requests**. Opprett miljøet `codex-publisher`, begrens også dette til `main` og lagre klient-ID-en som variabelen `PUBLISHER_CLIENT_ID` og privatnøkkelen som hemmeligheten `PUBLISHER_PRIVATE_KEY`. Bare jobben som åpner endringsforslaget, trenger disse. Produksjonsidentiteten hører fortsatt til i `production`. [Slik henter jobben et tilgangstoken for GitHub-appen](https://github.com/actions/create-github-app-token)
+3. Opprett etiketten `codex-ready` og lagre eksemplet som `.github/workflows/codex-issue.yml` på standardgrenen i katalogrepoet. Eksemplet bruker `main` og forutsetter at programkoden ligger i `src/` og regresjonstestene i `tests/`. [Last ned hele GitHub Actions-arbeidsflyten](/examples/codex-issue.yml)
+
+### Følg sak 42 fra etikett til produksjon
+
+**I AKS.** GitHub gir jobben sakstittelen og beskrivelsen som miljøvariabler. Kommandoen under sender dem som tekst til Codex via standard inndata. For sak 42 får agenten dermed de fire ladetidene og de forventede søkeresultatene. Jobben har lesetilgang til repoet i GitHub. Bare steget som kjører Codex, får API-nøkkelen til modellen.
+
+```bash
+printf '%s\n' \
+  'Implement the issue in src/ and tests/. Leave changes in the working tree for review.' \
+  "$ISSUE_TITLE" "$ISSUE_BODY" | codex exec --sandbox workspace-write -
+```
+
+**I endringsforslaget.** Agentjobben samler redigeringer, nye filer og slettinger under `src/` og `tests/` i en patchfil. Hvis ingen filer er endret, stopper kjøringen her. Ellers tar en egen jobb hos GitHub utgangspunkt i en ren kopi av kildekoden og legger på endringene. Med tilgangstokenet fra GitHub-appen åpner eller oppdaterer jobben et endringsforslag fra `codex/issue-42` til `main`. Beskrivelsen inneholder `Closes #42`. Appens token gjør at endringsforslaget automatisk utløser den eksisterende kontrollen `catalogue-tests`. [Slik starter én GitHub-arbeidsflyt en annen](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+
+**Ved utrulling.** Den som gjennomgår koden, kan følge lenken fra sak 42 og sjekke at CI tok med bilen på 1 800 sekunder og utelot bilen på 1 801. Når det godkjente endringsforslaget flettes, lukkes saken. Den eksisterende arbeidsflyten for `push` til `main` bygger ett image og tester det i testmiljøet. Etter godkjenning rulles imaget med samme kontrollsum ut til produksjon.
+
 ## Fra ønske til filter i produksjon
 
 ### 1. Avklar hva «en halvtime» betyr

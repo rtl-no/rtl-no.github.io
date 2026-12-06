@@ -197,6 +197,30 @@ When there are changes, the action commits them to a task branch and posts a **p
 
 A reviewer checks the diff and the test result before merging. That merge closes the linked issue and triggers the existing release workflow on `main`. The release job builds the image, tests its digest in staging and waits for production approval. The issue, PR checks and deployment record remain available after the agent pod disappears.
 
+## Run Codex CLI in your Azure cluster {#codex-cli-github}
+
+For the charging-filter issue, a maintainer adds the GitHub label `codex-ready`. GitHub Actions sends the job to `factory-agents`, the runner pool in [the AKS setup above](#azure-github). Actions Runner Controller starts a pod in the team’s Azure subscription. **Codex CLI reads and edits the checkout in that pod.** It sends the prompt and relevant code context to the OpenAI API for inference. GitHub keeps the issue, the proposed change, the test results and the deployment history.
+
+### Set up the worker and the publisher
+
+1. Include a pinned version of `@openai/codex` on the Linux runner image’s `PATH`, alongside Git and the project tools. Verify that the pod supports the CLI’s `workspace-write` sandbox. Allow outbound access to the OpenAI API and the GitHub Actions endpoints, including artifact storage. Add `CODEX_API_KEY` as a secret in a `codex-agent` GitHub environment restricted to `main`. [Codex CLI in noninteractive jobs](https://developers.openai.com/codex/noninteractive)
+2. Install a separate GitHub App on the catalogue repository with **Contents** and **Pull requests** set to **Read and write**. In a second environment named `codex-publisher`, also restricted to `main`, store its client ID as the variable `PUBLISHER_CLIENT_ID` and its private key as the secret `PUBLISHER_PRIVATE_KEY`. Only the publishing job needs these. Keep the existing production identity in the `production` environment. [Creating a GitHub App installation token](https://github.com/actions/create-github-app-token)
+3. Create the `codex-ready` label. Save the example as `.github/workflows/codex-issue.yml` on the catalogue’s default branch. It assumes `main`, with application code in `src/` and regression tests in `tests/`. [Download the complete GitHub Actions workflow](/examples/codex-issue.yml)
+
+### Follow issue 42 from label to deployment
+
+**In AKS.** GitHub passes the issue title and body to the job as environment variables. This command feeds them to Codex as text on standard input. For issue 42, that includes the four charging times and the expected filter results. The checkout has read-only GitHub access, and the model key is supplied only to the Codex step.
+
+```bash
+printf '%s\n' \
+  'Implement the issue in src/ and tests/. Leave changes in the working tree for review.' \
+  "$ISSUE_TITLE" "$ISSUE_BODY" | codex exec --sandbox workspace-write -
+```
+
+**At the pull request.** The worker collects edits, new files and deletions under `src/` and `tests/` into a patch. If there are no changes, the run ends there. Otherwise a separate GitHub-hosted job applies the patch to a clean checkout and uses the GitHub App token to open or update `codex/issue-42` against `main`. The PR body contains `Closes #42`. Using the installation token lets the PR event trigger the existing `catalogue-tests` workflow automatically. [How GitHub triggers workflows from another workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+
+**At release.** A reviewer can follow the link from issue 42 to the diff and check that CI accepted the car at 1,800 seconds and rejected the one at 1,801. Merging the reviewed PR closes the issue and triggers the existing `push` workflow on `main`. It builds one image, tests it in staging and promotes the same digest after production approval.
+
 ## One feature from backlog to production
 
 ### 1. Agree on what “half an hour” means

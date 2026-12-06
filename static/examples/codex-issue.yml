@@ -1,0 +1,79 @@
+name: Implement a catalogue issue with Codex
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codex-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  implement:
+    if: github.event.label.name == 'codex-ready' && github.event.issue.state == 'open'
+    runs-on: factory-agents
+    environment: codex-agent
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Implement the issue in the AKS workspace
+        env:
+          CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s\n' \
+            'Implement the issue in src/ and tests/. Leave changes in the working tree for review.' \
+            "$ISSUE_TITLE" "$ISSUE_BODY" | codex exec --sandbox workspace-write -
+      - name: Collect source and test changes
+        id: patch
+        run: |
+          git add -N -- src/ tests/
+          git diff --binary --no-renames "$GITHUB_SHA" -- src/ tests/ > "$RUNNER_TEMP/catalogue.patch"
+          if test -s "$RUNNER_TEMP/catalogue.patch"; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: catalogue-patch
+          overwrite: true
+          path: ${{ runner.temp }}/catalogue.patch
+          retention-days: 1
+
+  pull-request:
+    needs: implement
+    if: needs.implement.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment: codex-publisher
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalogue-patch
+          path: ${{ runner.temp }}/proposal
+      - name: Apply source and test changes to a clean checkout
+        run: |
+          git apply --index --include='src/**' --include='tests/**' "$RUNNER_TEMP/proposal/catalogue.patch"
+      - uses: actions/create-github-app-token@v3
+        id: publisher
+        with:
+          client-id: ${{ vars.PUBLISHER_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLISHER_PRIVATE_KEY }}
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.publisher.outputs.token }}
+          base: main
+          branch: codex/issue-${{ github.event.issue.number }}
+          title: 'Implement catalogue issue #${{ github.event.issue.number }}'
+          commit-message: 'Implement catalogue issue #${{ github.event.issue.number }}'
+          body: 'Closes #${{ github.event.issue.number }}'
