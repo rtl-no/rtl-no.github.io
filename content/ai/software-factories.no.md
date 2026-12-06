@@ -5,6 +5,29 @@ eyebrow: "Arkitektur og leveranse"
 summary: "Følg et ladetidsfilter fra produktkø til produksjon. Kodeagenten jobber på en egen plattform, CI tester endringen, og mennesker avgjør hva bilkjøperen skal få se."
 last_reviewed: "6. desember 2026"
 weight: 15
+architecture:
+  caption: "Slik kommer en endring ut i produksjon"
+  stages:
+    - place: "Tildeling av oppgaven"
+      nodes:
+        - ["Utviklerens nettleser", "Her tildeler utvikleren saken"]
+        - ["Saksverktøy", "Lagrer oppgaven og akseptansekriteriene"]
+      handoff: "Tildelingen utløser en hendelse"
+    - place: "Egen agentplattform · driftet tjeneste eller teamets skymiljø"
+      nodes:
+        - ["Styringstjeneste", "Legger saken i kø og starter en agent"]
+        - ["Agent i en midlertidig VM", "Henter koden fra Git, kaller modellen og endrer koden"]
+      handoff: "Agenten sender grenen til Git og åpner et endringsforslag"
+    - place: "Versjonskontroll og kontinuerlig integrasjon"
+      bidirectional: true
+      nodes:
+        - ["Git-tjeneste", "Den kodeansvarlige gjennomgår endringen og fletter når testene er bestått"]
+        - ["CI-jobber", "Tester hver oppdatering og sender resultatet til Git. Bygger imaget etter fletting."]
+      handoff: "Containerimage identifisert med kontrollsum"
+    - place: "Kontinuerlig levering · beskyttet utrullingsjobb"
+      nodes:
+        - ["Testmiljø", "Installer imaget og test filteret"]
+        - ["Produksjon", "Rull ut samme image etter godkjenning fra den utrullingsansvarlige"]
 official_sources:
   - name: "GitHub Copilot i skyen"
     description: "Sammenhengen mellom klienten, agentøkten og miljøet der agenten kjører."
@@ -22,6 +45,8 @@ En bilkjøper vil finne elbiler som lader fra 10 til 80 prosent på en halvtime.
 I dette eksemplet er **programvarefabrikken** tjenestene teamet bruker for å gjøre et prioritert ønske om til programvare i drift. **AI SDLC** betegner et utviklingsløp der teamet delegerer deler av arbeidet til agenter. Saken, kodegjennomgangen, bygget og utrullingsloggen gjør det mulig å følge endringen på tvers av tjenestene, også etter at agentens arbeidsmiljø er slettet.
 
 ## Hvor kjører de ulike delene?
+
+{{< factory-architecture >}}
 
 | Sted | Ansvar for ladetidsfilteret |
 |---|---|

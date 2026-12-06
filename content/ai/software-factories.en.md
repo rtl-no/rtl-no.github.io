@@ -5,6 +5,29 @@ eyebrow: "Architecture and delivery"
 summary: "Follow a charging-time filter from backlog to production. The coding agent works on a remote platform, CI checks its changes, and people decide what drivers should see."
 last_reviewed: "6 December 2026"
 weight: 15
+architecture:
+  caption: "How a change reaches production"
+  stages:
+    - place: "Task assignment"
+      nodes:
+        - ["Developer’s browser", "Assigns the issue"]
+        - ["Issue tracker", "Records the task and acceptance criteria"]
+      handoff: "Assignment event"
+    - place: "Remote agent platform · hosted service or team cloud"
+      nodes:
+        - ["Job controller", "Queues the issue and starts a worker"]
+        - ["Agent inside a disposable VM", "Checks out Git, calls the model and edits code"]
+      handoff: "Worker pushes a branch and opens a pull request"
+    - place: "Source control and continuous integration"
+      bidirectional: true
+      nodes:
+        - ["Git host", "A maintainer reviews the diff and merges after checks pass"]
+        - ["CI runners", "Test each update and report results to Git. Build the image after merge."]
+      handoff: "Release image identified by digest"
+    - place: "Continuous delivery · protected deployment job"
+      nodes:
+        - ["Staging", "Deploy the image and test the filter"]
+        - ["Production", "Promote the same image after release-owner approval"]
 official_sources:
   - name: "GitHub Copilot in the cloud"
     description: "How the client, agent session and remote execution environment fit together."
@@ -22,6 +45,8 @@ A driver comparing electric cars wants to find models that charge from 10% to 80
 In this example, the **software factory** is the set of services a team uses to turn an accepted request into running software. The **AI SDLC** is the software development lifecycle in which the team delegates parts of that work to agents. The issue, pull request, build and deployment records let the team follow one change across services, even after the agent's workspace is gone.
 
 ## Where the work runs
+
+{{< factory-architecture >}}
 
 | Location | Responsibility for the filter |
 |---|---|
