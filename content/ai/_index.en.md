@@ -6,7 +6,7 @@ translationKey: ai-development
 type: ai-development
 cascade:
   type: ai-development
-last_reviewed: "22 August 2026"
+last_reviewed: "6 December 2026"
 areas:
   - mark: "01"
     title: "AI engineering learning path"
@@ -19,16 +19,21 @@ areas:
     url: "/ai/agentic-development/"
     cta: "Learn the foundations"
   - mark: "03"
+    title: "Software factories and the AI SDLC"
+    text: "Follow a charging-time filter from backlog to production across a remote agent platform, CI/CD and human review."
+    url: "/ai/software-factories/"
+    cta: "Follow the feature"
+  - mark: "04"
     title: "OpenAI Codex"
     text: "Surfaces, AGENTS.md, skills, MCP, code review and a verifiable workflow from task to completed change."
     url: "/ai/codex/"
     cta: "Open the Codex guide"
-  - mark: "04"
+  - mark: "05"
     title: "Claude Code"
     text: "CLAUDE.md, planning, hooks, MCP, subagents, permissions and Anthropic patterns for agentic coding."
     url: "/ai/claude-code/"
     cta: "Open the Claude guide"
-  - mark: "05"
+  - mark: "06"
     title: "YouTube and expert voices"
     text: "Official channels and a curated selection of creators covering agentic coding, AI engineering and model fundamentals."
     url: "/ai/creators/"

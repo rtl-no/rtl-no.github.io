@@ -6,7 +6,7 @@ translationKey: ai-development
 type: ai-development
 cascade:
   type: ai-development
-last_reviewed: "22. august 2026"
+last_reviewed: "6. desember 2026"
 areas:
   - mark: "01"
     title: "Læringsløp i AI engineering"
@@ -19,16 +19,21 @@ areas:
     url: "/ai/agentic-development/"
     cta: "Lær grunnprinsippene"
   - mark: "03"
+    title: "Programvarefabrikker og AI i utviklingsløpet"
+    text: "Følg et ladetidsfilter fra produktkø til produksjon, og se hvordan agentplattformen, CI/CD og teamet deler arbeidet."
+    url: "/ai/software-factories/"
+    cta: "Følg filteret til produksjon"
+  - mark: "04"
     title: "OpenAI Codex"
     text: "Arbeidsflater, AGENTS.md, skills, MCP, kodegjennomgang og en verifiserbar arbeidsflyt fra oppgave til ferdig endring."
     url: "/ai/codex/"
     cta: "Gå til Codex-guiden"
-  - mark: "04"
+  - mark: "05"
     title: "Claude Code"
     text: "CLAUDE.md, planlegging, hooks, MCP, subagenter, tillatelser og Anthropic-mønstre for agentisk koding."
     url: "/ai/claude-code/"
     cta: "Gå til Claude-guiden"
-  - mark: "05"
+  - mark: "06"
     title: "YouTube og fagstemmer"
     text: "Offisielle kanaler og et kuratert utvalg innholdsskapere for agentisk koding, AI engineering og modellforståelse."
     url: "/ai/creators/"
