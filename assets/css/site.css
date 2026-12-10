@@ -399,6 +399,10 @@ button { color: inherit; }
 .hub-principles { padding-block: 76px; background: #101c25; color: #eef7f9; }.hub-principles > .shell > div:last-child { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px; }.hub-principles article { padding-top: 20px; border-top: 2px solid #4ab6c0; }.hub-principles h3 { margin: 0 0 10px; color: #fff; font: 630 20px/1.2 var(--font-display); }.hub-principles p { margin: 0; color: #9fb2bd; line-height: 1.65; }
 
 /* Google Cloud and Nais learning paths */
+.learning-sdlc { --learning-accent: #18ab98; --learning-accent-soft: rgba(24,171,152,.12); --learning-hero: #0b2527; --learning-hero-muted: #c4ddda; --learning-line: #58cbbb; }
+.ai-path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 17px; }
+.ai-path-grid .ai-area-card { min-height: 0; }
+.ai-path-grid .ai-area-card h2 { margin-top: 0; }
 .learning-gcp { --learning-accent: #4285f4; --learning-accent-soft: rgba(66,133,244,.11); --learning-hero: #0a1a32; --learning-hero-muted: #bed3f4; --learning-line: #4d8ef4; }
 .learning-nais { --learning-accent: #7f58d6; --learning-accent-soft: rgba(127,88,214,.11); --learning-hero: #17142a; --learning-hero-muted: #d1c6e8; --learning-line: #9d78e9; }
 .learning-hero,.learning-guide-hero { overflow: hidden; background: radial-gradient(circle at 82% 12%,color-mix(in srgb,var(--learning-accent) 34%,transparent),transparent 34%),linear-gradient(135deg,#07131e,var(--learning-hero)); color: #f5f8fc; }

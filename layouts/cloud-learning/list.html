@@ -25,7 +25,7 @@
     <header class="section-heading">
       <div>
         <p class="section-label">{{ if eq site.Language.Lang "no" }}Anbefalt rekkefølge{{ else }}Recommended order{{ end }}</p>
-        <h2 id="learning-path-title">{{ if eq site.Language.Lang "no" }}Fra grunnmur til produksjon{{ else }}From foundations to production{{ end }}</h2>
+        <h2 id="learning-path-title">{{ with .Params.path_heading }}{{ . }}{{ else }}{{ if eq site.Language.Lang "no" }}Fra grunnmur til produksjon{{ else }}From foundations to production{{ end }}{{ end }}</h2>
       </div>
       <p>{{ .Params.path_note }}</p>
     </header>

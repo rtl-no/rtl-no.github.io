@@ -6,7 +6,17 @@
     </div>
   </header>
   <section class="section shell ai-intro"><div class="prose intro-prose">{{ .Content }}</div></section>
-  <section class="shell ai-area-grid">{{ range .Params.areas }}<a class="ai-area-card" href="{{ relLangURL .url }}"><span>{{ .mark }}</span><h2>{{ .title }}</h2><p>{{ .text }}</p><strong>{{ .cta }} →</strong></a>{{ end }}</section>
+  <section class="shell ai-path-grid" aria-label="{{ if eq site.Language.Lang "no" }}Læringsløp{{ else }}Learning paths{{ end }}">
+    {{ range .Params.paths }}
+      <a class="ai-area-card" href="{{ relLangURL .url }}"><h2>{{ .title }}</h2><p>{{ .text }}</p><strong>{{ .cta }} →</strong></a>
+    {{ end }}
+  </section>
+  <section class="section shell"><div class="ai-guide-sources">
+    <h2>{{ if eq site.Language.Lang "no" }}Verktøy og fagressurser{{ else }}Tools and reference guides{{ end }}</h2>
+    {{ range .Params.guides }}
+      <a href="{{ relLangURL .url }}"><strong>{{ .title }}</strong><span>{{ .text }}</span><i aria-hidden="true">→</i></a>
+    {{ end }}
+  </div></section>
   <section class="ai-principles"><div class="shell"><div class="section-heading"><h2>{{ if eq site.Language.Lang "no" }}Prinsippene som varer{{ else }}Principles that endure{{ end }}</h2></div><div class="ai-principle-grid">{{ range .Params.principles }}<article><h3>{{ .title }}</h3><p>{{ .text }}</p></article>{{ end }}</div></div></section>
   <footer class="section shell ai-sources"><p class="section-label">{{ if eq site.Language.Lang "no" }}Primærkilder{{ else }}Primary sources{{ end }}</p><div>{{ range .Params.official_sources }}<a href="{{ .url }}" rel="noopener">{{ .name }} ↗</a>{{ end }}</div></footer>
 {{ end }}
