@@ -1,0 +1,22 @@
+[
+  {"exam":1,"question":"Which field is the dispatcher’s tool identifier?","options":["description","name","input_schema","tool_choice"],"correct":1,"explanation":"The dispatcher matches a registered name."},
+  {"exam":2,"question":"Where should you explain when to prefer lookup over search?","options":["name","input_schema","description","tool_choice"],"correct":2,"explanation":"Describe intent and exclusions in prose."},
+  {"exam":3,"question":"What defines the shape of tool arguments?","options":["input_schema","name","tool_choice","description"],"correct":0,"explanation":"A JSON Schema describes accepted input."},
+  {"exam":4,"question":"Which request field sets the tool selection policy?","options":["name","description","input_schema","tool_choice"],"correct":3,"explanation":"Selection is configured separately from definitions."},
+  {"exam":2,"question":"Which keyword makes order_id mandatory?","options":["properties","additionalProperties","enum","required"],"correct":3,"explanation":"List mandatory keys in required."},
+  {"exam":3,"question":"Where do you declare the schema for each named field?","options":["additionalProperties","enum","properties","required"],"correct":2,"explanation":"Properties maps names to subschemas."},
+  {"exam":4,"question":"What restricts currency to NOK or EUR?","options":["required","properties","additionalProperties","enum"],"correct":3,"explanation":"An enum lists the allowed literal values."},
+  {"exam":1,"question":"Which keyword can be set to false to reject unknown keys?","options":["properties","required","additionalProperties","enum"],"correct":2,"explanation":"This closes the object to extra fields."},
+  {"exam":3,"question":"Which tool_choice type lets Claude decide whether to call a tool?","options":["auto","none","tool","any"],"correct":0,"explanation":"Auto permits a direct answer."},
+  {"exam":4,"question":"In a supported configuration, how do you require a tool but leave the choice open?","options":["any","tool","auto","none"],"correct":0,"explanation":"Any requires at least one available tool."},
+  {"exam":1,"question":"Which type forces a specified tool by name?","options":["none","any","tool","auto"],"correct":2,"explanation":"Pair tool with the selected name."},
+  {"exam":2,"question":"Which type explicitly prevents tool use for this turn?","options":["tool","none","any","auto"],"correct":1,"explanation":"None disables selection for the request."},
+  {"exam":4,"question":"Which JSON type preserves an order code like 0042?","options":["string","array","integer","boolean"],"correct":0,"explanation":"Numeric conversion loses leading zeros."},
+  {"exam":1,"question":"Which type excludes fractional quantities for whole seats?","options":["boolean","string","integer","array"],"correct":2,"explanation":"Integers have no fractional component."},
+  {"exam":2,"question":"Which type represents a true or false preview flag?","options":["array","boolean","string","integer"],"correct":1,"explanation":"A boolean has two truth values."},
+  {"exam":3,"question":"Which type preserves an ordered list of item IDs?","options":["string","array","integer","boolean"],"correct":1,"explanation":"Arrays retain sequence and allow multiple entries."},
+  {"exam":1,"question":"Which check determines whether this customer may read this order?","options":["Disambiguation","Authorization","Validation","Pagination"],"correct":1,"explanation":"Check ownership against the authenticated identity."},
+  {"exam":2,"question":"What rejects a date like 31 February before dispatch?","options":["Authorization","Disambiguation","Pagination","Validation"],"correct":3,"explanation":"Check calendar semantics beyond string type."},
+  {"exam":3,"question":"How can a search tool expose 10,000 rows in bounded batches?","options":["Pagination","Disambiguation","Validation","Authorization"],"correct":0,"explanation":"Return a cursor for the next page."},
+  {"exam":4,"question":"Two functions both say “get data”. What fixes selection ambiguity?","options":["Validation","Disambiguation","Authorization","Pagination"],"correct":1,"explanation":"Give each a distinct purpose and example."}
+]

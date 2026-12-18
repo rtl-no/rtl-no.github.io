@@ -1,0 +1,22 @@
+[
+  {"exam":3,"question":"Hvor velger du modell-ID?","options":["messages","max_tokens","model","system"],"correct":2,"explanation":"ID-en styrer hvilken modell som mottar kallet."},
+  {"exam":4,"question":"Hvilket felt begrenser genereringen per kall?","options":["model","max_tokens","messages","system"],"correct":1,"explanation":"Grensen gjelder utdata. Historikken kommer i tillegg."},
+  {"exam":1,"question":"Hvor legger du faste rolleinstruksjoner i et vanlig Messages-kall?","options":["messages","system","model","max_tokens"],"correct":1,"explanation":"Instruksjoner har et eget felt på toppnivå."},
+  {"exam":2,"question":"Hva må inneholde tidligere replikker ved en tilstandsløs oppfølging?","options":["model","max_tokens","system","messages"],"correct":3,"explanation":"Klienten sender samtalen i rekkefølge."},
+  {"exam":4,"question":"Hvilken rolle har kundens spørsmål?","options":["assistant","user","tool","system"],"correct":1,"explanation":"Eksterne inndata bruker rollen user."},
+  {"exam":1,"question":"Hvilken rolle bevarer Claudes forrige svar?","options":["assistant","user","tool","system"],"correct":0,"explanation":"Rollen assistant markerer modellsvar."},
+  {"exam":2,"question":"Hvilken rolle har resultatet fra et klientverktøy i Messages?","options":["user","assistant","system","tool"],"correct":0,"explanation":"Resultatet er en blokk i en user-melding."},
+  {"exam":3,"question":"Hvilken rolle inneholder Claudes forespørsel om å kjøre et verktøy?","options":["tool","user","assistant","system"],"correct":2,"explanation":"Claude sender tool_use som innhold i en assistant-melding."},
+  {"exam":1,"question":"Hvilken stoppårsak viser en naturlig avslutning?","options":["tool_use","max_tokens","stop_sequence","end_turn"],"correct":3,"explanation":"Claude avsluttet selv replikken."},
+  {"exam":2,"question":"Svarbudsjettet kuttet en setning. Hvilken stoppårsak passer?","options":["end_turn","tool_use","stop_sequence","max_tokens"],"correct":3,"explanation":"Genereringen nådde tokengrensen."},
+  {"exam":3,"question":"Hvilken stoppårsak aktiverer klientens verktøyhåndtering?","options":["max_tokens","tool_use","end_turn","stop_sequence"],"correct":1,"explanation":"Svaret ber om ekstern kjøring."},
+  {"exam":4,"question":"En valgt skilletekst stanset genereringen. Hvilken stoppårsak forklarer det?","options":["max_tokens","stop_sequence","tool_use","end_turn"],"correct":1,"explanation":"Et treff på en egendefinert sekvens gir denne stoppen."},
+  {"exam":2,"question":"Hvilket svarfelt viser tokenforbruk?","options":["content","usage","stop_reason","id"],"correct":1,"explanation":"Usage skiller mellom inn- og utdata."},
+  {"exam":3,"question":"Hvor skal visningen gå gjennom tekst- og verktøyblokker?","options":["usage","content","stop_reason","id"],"correct":1,"explanation":"Content er en ordnet liste med blokker av ulike typer."},
+  {"exam":4,"question":"Hvilket felt på toppnivå identifiserer selve svarmeldingen?","options":["usage","stop_reason","id","content"],"correct":2,"explanation":"En meldings-ID skiller svar fra hverandre."},
+  {"exam":1,"question":"Hvilket felt skiller avkorting fra naturlig avslutning?","options":["usage","stop_reason","content","id"],"correct":1,"explanation":"Lengden alene viser ikke hvorfor svaret sluttet."},
+  {"exam":3,"question":"Hvilken strømmehendelse åpner meldingen?","options":["message_start","message_stop","content_block_delta","content_block_stop"],"correct":0,"explanation":"Innledende metadata kommer før blokkene."},
+  {"exam":4,"question":"Hvilken hendelse inneholder tekstbiter?","options":["content_block_stop","message_start","message_stop","content_block_delta"],"correct":3,"explanation":"Hver delta utvider gjeldende blokk."},
+  {"exam":1,"question":"Hvilken hendelse avslutter én blokk før eventuelle nye blokker?","options":["message_start","content_block_stop","message_stop","content_block_delta"],"correct":1,"explanation":"Blokkgrenser gjelder én innholdsindeks."},
+  {"exam":2,"question":"Hvilken vanlig hendelse avslutter hele meldingsstrømmen?","options":["content_block_delta","content_block_stop","message_stop","message_start"],"correct":2,"explanation":"Den siste meldingshendelsen kommer etter blokkene."}
+]

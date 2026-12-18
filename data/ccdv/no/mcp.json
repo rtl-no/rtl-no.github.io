@@ -1,0 +1,22 @@
+[
+  {"exam":4,"question":"Hvilken MCP-komponent samordner KI-programmets tilkoblinger?","options":["Vertsprogram","Transport","Klient","Tjener"],"correct":0,"explanation":"Vertsprogrammet styrer klienter og rettigheter."},
+  {"exam":1,"question":"Hva er vertsprogrammets protokollpart mot én tjener?","options":["Tjener","Transport","Vertsprogram","Klient"],"correct":3,"explanation":"En klient håndterer kontakten med tjeneren."},
+  {"exam":2,"question":"Hvilken komponent tilbyr fagfunksjoner til klienter?","options":["Transport","Klient","Tjener","Vertsprogram"],"correct":2,"explanation":"Tjeneren tilbyr støttede funksjoner."},
+  {"exam":3,"question":"Hvilket lag frakter protokollmeldinger mellom partene?","options":["Vertsprogram","Klient","Transport","Tjener"],"correct":2,"explanation":"Transportlaget flytter kodede meldinger."},
+  {"exam":1,"question":"Hva passer for en prisberegning som kan kalles?","options":["Verktøy","Varsel","Ressurs","Instruksjonsmal"],"correct":0,"explanation":"Verktøy tilbyr operasjoner som kan kalles."},
+  {"exam":2,"question":"Hva tilbyr et lesbart dokument via URI?","options":["Verktøy","Varsel","Instruksjonsmal","Ressurs"],"correct":3,"explanation":"Ressurser gir adresserbar kontekst."},
+  {"exam":3,"question":"Hva tilbyr en gjenbrukbar mal brukeren kan velge for gjennomgang?","options":["Ressurs","Instruksjonsmal","Varsel","Verktøy"],"correct":1,"explanation":"Maler samler instrukser med valgfrie argumenter."},
+  {"exam":4,"question":"Hva signaliserer en listeendring uten å vente svar?","options":["Varsel","Verktøy","Ressurs","Instruksjonsmal"],"correct":0,"explanation":"Varsler er enveis meldinger."},
+  {"exam":2,"question":"Hvilken MCP-metode finner tilgjengelige funksjoner?","options":["tools/list","tools/call","resources/read","prompts/get"],"correct":0,"explanation":"Listen inneholder verktøydefinisjoner."},
+  {"exam":3,"question":"Hvilken metode kjører en navngitt operasjon med argumenter?","options":["tools/call","prompts/get","resources/read","tools/list"],"correct":0,"explanation":"Call sender verktøynavn og argumenter."},
+  {"exam":4,"question":"Hvilken metode henter innholdet fra en kjent ressurs-URI?","options":["tools/list","resources/read","prompts/get","tools/call"],"correct":1,"explanation":"Lesing henter den valgte ressursen."},
+  {"exam":1,"question":"Hvilken metode henter en navngitt mal med parametere?","options":["tools/call","prompts/get","resources/read","tools/list"],"correct":1,"explanation":"Get returnerer de klargjorte meldingene."},
+  {"exam":3,"question":"Hvilken MCP-transport bruker standardstrømmene til en underprosess?","options":["JSON-RPC","stderr","stdio","Streamable HTTP"],"correct":2,"explanation":"Stdio bruker stdin og stdout lokalt."},
+  {"exam":4,"question":"Hvilken standardtransport passer et eksternt MCP-endepunkt over HTTPS?","options":["stdio","Streamable HTTP","stderr","JSON-RPC"],"correct":1,"explanation":"HTTP støtter nettverkskommunikasjon."},
+  {"exam":1,"question":"Hvilken meldingsprotokoll definerer formatet for MCP-kall og svar?","options":["JSON-RPC","stderr","stdio","Streamable HTTP"],"correct":0,"explanation":"MCP bruker JSON-RPC på tvers av transporter."},
+  {"exam":2,"question":"Hvor bør en stdio-tjener skrive feillogger?","options":["JSON-RPC","stderr","Streamable HTTP","stdio"],"correct":1,"explanation":"Reserver stdout for protokollmeldinger."},
+  {"exam":4,"question":"To tjenere tilbyr search. Hva skiller dem i et felles register?","options":["Navnerom","Samtykke","Oppdatering","Filtrering"],"correct":0,"explanation":"Bruk et fast tjeneralias i hvert navn."},
+  {"exam":1,"question":"Hva dokumenterer brukerens godkjenning før ekstern deling?","options":["Navnerom","Oppdatering","Samtykke","Filtrering"],"correct":2,"explanation":"Be om et uttrykkelig valg om mottaker og innhold."},
+  {"exam":2,"question":"Hvordan kan verten tilby bare lesing til en oppsummeringsagent?","options":["Oppdatering","Samtykke","Navnerom","Filtrering"],"correct":3,"explanation":"Filtrer verktøy og håndhev tilgang på tjeneren."},
+  {"exam":3,"question":"Hvordan fornyer klienten utdaterte definisjoner etter endret verktøyliste?","options":["Oppdatering","Navnerom","Samtykke","Filtrering"],"correct":0,"explanation":"Hent gjeldende liste på nytt."}
+]

@@ -1,0 +1,22 @@
+[
+  {"exam":4,"question":"Which MCP component coordinates the AI application’s connections?","options":["Host","Transport","Client","Server"],"correct":0,"explanation":"The host manages clients and permissions."},
+  {"exam":1,"question":"Which component represents the host’s protocol peer for one server?","options":["Server","Transport","Host","Client"],"correct":3,"explanation":"A client handles communication with that server."},
+  {"exam":2,"question":"Which component exposes domain capabilities to clients?","options":["Transport","Client","Server","Host"],"correct":2,"explanation":"The server publishes supported primitives."},
+  {"exam":3,"question":"Which layer carries protocol messages between peers?","options":["Host","Client","Transport","Server"],"correct":2,"explanation":"The transport moves encoded messages."},
+  {"exam":1,"question":"Which MCP primitive fits an invocable price calculation?","options":["Tool","Notification","Resource","Prompt"],"correct":0,"explanation":"Tools expose callable operations."},
+  {"exam":2,"question":"Which primitive exposes a readable document by URI?","options":["Tool","Notification","Prompt","Resource"],"correct":3,"explanation":"Resources provide addressable context."},
+  {"exam":3,"question":"What exposes a reusable user-selectable review template?","options":["Resource","Prompt","Notification","Tool"],"correct":1,"explanation":"Prompts package instructions with optional arguments."},
+  {"exam":4,"question":"What signals a list change without expecting a response?","options":["Notification","Tool","Resource","Prompt"],"correct":0,"explanation":"Notifications are one-way messages."},
+  {"exam":2,"question":"Which MCP method discovers callable functions?","options":["tools/list","tools/call","resources/read","prompts/get"],"correct":0,"explanation":"The list includes tool definitions."},
+  {"exam":3,"question":"Which method invokes a named operation with arguments?","options":["tools/call","prompts/get","resources/read","tools/list"],"correct":0,"explanation":"Call sends the tool name and arguments."},
+  {"exam":4,"question":"Which method retrieves the contents of a known resource URI?","options":["tools/list","resources/read","prompts/get","tools/call"],"correct":1,"explanation":"Reading fetches the selected resource."},
+  {"exam":1,"question":"Which method resolves a named prompt with parameters?","options":["tools/call","prompts/get","resources/read","tools/list"],"correct":1,"explanation":"Get returns the prepared prompt messages."},
+  {"exam":3,"question":"Which MCP transport uses a child process’s standard streams?","options":["JSON-RPC","stderr","stdio","Streamable HTTP"],"correct":2,"explanation":"Stdio uses stdin and stdout locally."},
+  {"exam":4,"question":"Which standard transport fits a remote MCP endpoint over HTTPS?","options":["stdio","Streamable HTTP","stderr","JSON-RPC"],"correct":1,"explanation":"HTTP supports network communication."},
+  {"exam":1,"question":"Which message protocol defines MCP request and response envelopes?","options":["JSON-RPC","stderr","stdio","Streamable HTTP"],"correct":0,"explanation":"MCP uses JSON-RPC messages across transports."},
+  {"exam":2,"question":"Where should a stdio server write diagnostic logs?","options":["JSON-RPC","stderr","Streamable HTTP","stdio"],"correct":1,"explanation":"Keep stdout reserved for protocol messages."},
+  {"exam":4,"question":"Two servers expose search. What distinguishes them in a combined registry?","options":["Namespace","Consent","Refresh","Filtering"],"correct":0,"explanation":"Qualify each name with a stable server alias."},
+  {"exam":1,"question":"What records the user’s agreement before sharing a document externally?","options":["Namespace","Refresh","Consent","Filtering"],"correct":2,"explanation":"Ask for an explicit decision on destination and content."},
+  {"exam":2,"question":"How can a host expose only read operations to a summarizer?","options":["Refresh","Consent","Namespace","Filtering"],"correct":3,"explanation":"Filter available tools and enforce permissions server-side."},
+  {"exam":3,"question":"After a tools list change, how should a client update stale definitions?","options":["Refresh","Namespace","Consent","Filtering"],"correct":0,"explanation":"Retrieve the current list again."}
+]

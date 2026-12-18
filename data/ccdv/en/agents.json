@@ -1,0 +1,22 @@
+[
+  {"exam":3,"question":"A classifier sends billing and delivery to different handlers. Which pattern?","options":["Routing","Chaining","Evaluator–optimizer","Parallelization"],"correct":0,"explanation":"A category selects the next branch."},
+  {"exam":4,"question":"A fixed translate-then-proofread pipeline uses which pattern?","options":["Chaining","Parallelization","Evaluator–optimizer","Routing"],"correct":0,"explanation":"Each step consumes the previous output."},
+  {"exam":1,"question":"Five independent reviews run simultaneously. Which pattern?","options":["Evaluator–optimizer","Chaining","Parallelization","Routing"],"correct":2,"explanation":"Concurrent work reduces elapsed time."},
+  {"exam":2,"question":"A critic scores a draft and the writer revises until criteria pass. Which pattern?","options":["Chaining","Routing","Parallelization","Evaluator–optimizer"],"correct":3,"explanation":"Feedback drives repeated improvement."},
+  {"exam":4,"question":"All five model steps and their order are known. Which design minimizes planning overhead?","options":["Autonomous agent","Human review","Direct function","Fixed workflow"],"correct":3,"explanation":"Encode the sequence once in code."},
+  {"exam":1,"question":"An investigation needs unpredictable searches chosen from observations. Which design adapts dynamically?","options":["Autonomous agent","Direct function","Fixed workflow","Human review"],"correct":0,"explanation":"The agent selects the next action from evidence."},
+  {"exam":2,"question":"A disputed refund requires a manager’s signature. What gate applies?","options":["Autonomous agent","Direct function","Human review","Fixed workflow"],"correct":2,"explanation":"Route the decision to an authorized person."},
+  {"exam":3,"question":"What is the simplest reliable way to add two known integers?","options":["Fixed workflow","Direct function","Human review","Autonomous agent"],"correct":1,"explanation":"Use arithmetic without model calls."},
+  {"exam":1,"question":"Which guard enforces at most eight iterations?","options":["Deadline","Step cap","Cost ceiling","Cycle detector"],"correct":1,"explanation":"Count each iteration even after errors."},
+  {"exam":2,"question":"Which guard enforces a 30-second wall-clock budget?","options":["Cost ceiling","Step cap","Deadline","Cycle detector"],"correct":2,"explanation":"Propagate remaining time to each call."},
+  {"exam":3,"question":"Which guard limits spending across differently priced models?","options":["Cycle detector","Step cap","Cost ceiling","Deadline"],"correct":2,"explanation":"Accumulate charges and reserve the next call’s budget."},
+  {"exam":4,"question":"Which guard detects A-B-A-B with no state change?","options":["Step cap","Cost ceiling","Deadline","Cycle detector"],"correct":3,"explanation":"Compare actions and observations across turns."},
+  {"exam":2,"question":"Who divides a dynamic project into subtasks?","options":["Worker","Coordinator","Checkpoint","Verifier"],"correct":1,"explanation":"The coordinator assigns scopes and combines outputs."},
+  {"exam":3,"question":"Who executes one delegated research task?","options":["Verifier","Worker","Checkpoint","Coordinator"],"correct":1,"explanation":"A worker returns scoped findings."},
+  {"exam":4,"question":"Which role independently checks the final artifact against requirements?","options":["Verifier","Worker","Coordinator","Checkpoint"],"correct":0,"explanation":"Verify the artifact using observable criteria."},
+  {"exam":1,"question":"What allows resumption after process failure?","options":["Verifier","Worker","Checkpoint","Coordinator"],"correct":2,"explanation":"Persist completed steps and pending work."},
+  {"exam":3,"question":"“First look up stock, then quote” represents what?","options":["Acceptance test","Action","Plan","Observation"],"correct":2,"explanation":"It describes intended future steps."},
+  {"exam":4,"question":"Actually calling inventory.lookup represents what?","options":["Plan","Acceptance test","Action","Observation"],"correct":2,"explanation":"Execution interacts with the environment."},
+  {"exam":1,"question":"The inventory service reports six units. What is this in the loop?","options":["Action","Plan","Observation","Acceptance test"],"correct":2,"explanation":"An external result updates agent knowledge."},
+  {"exam":2,"question":"What checks that quoted quantity never exceeds observed stock?","options":["Observation","Plan","Action","Acceptance test"],"correct":3,"explanation":"A comparison verifies a completion condition."}
+]

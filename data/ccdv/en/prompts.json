@@ -1,0 +1,22 @@
+[
+  {"exam":4,"question":"How can you demonstrate a subtle difference between two labels?","options":["Examples","Delimiters","Length limit","Abstention rule"],"correct":0,"explanation":"Contrast two similar inputs with different labels."},
+  {"exam":1,"question":"The model mixes up two pasted reports. What marks the boundaries?","options":["Abstention rule","Length limit","Delimiters","Examples"],"correct":2,"explanation":"Named tags separate sections for the reader."},
+  {"exam":2,"question":"A mobile card fits 80 characters. Which constraint should the prompt state?","options":["Examples","Delimiters","Abstention rule","Length limit"],"correct":3,"explanation":"Specify characters and verify length in code."},
+  {"exam":3,"question":"What should govern replies when the evidence is missing?","options":["Length limit","Abstention rule","Delimiters","Examples"],"correct":1,"explanation":"Define when to return unknown instead of guessing."},
+  {"exam":1,"question":"Which detail distinguishes a board briefing from a developer handover?","options":["Format","Audience","Task","Evidence"],"correct":1,"explanation":"Readers determine vocabulary and depth."},
+  {"exam":2,"question":"“Compare the two offers” defines what?","options":["Task","Evidence","Format","Audience"],"correct":0,"explanation":"The verb names the work to do."},
+  {"exam":3,"question":"What do the quoted price lists provide?","options":["Audience","Format","Task","Evidence"],"correct":3,"explanation":"Prices ground the comparison in facts."},
+  {"exam":4,"question":"What does “return a Markdown table” specify?","options":["Evidence","Audience","Task","Format"],"correct":3,"explanation":"The instruction controls presentation."},
+  {"exam":2,"question":"Two cities share a name and country matters. What should the assistant do first?","options":["Extract","Classify","Summarize","Clarify"],"correct":3,"explanation":"Ask which country before selecting a city."},
+  {"exam":3,"question":"Which operation copies the exact invoice number?","options":["Extract","Classify","Clarify","Summarize"],"correct":0,"explanation":"Preserve the literal value including leading zeros."},
+  {"exam":4,"question":"A ticket needs one queue from a fixed list. Which task fits?","options":["Extract","Clarify","Classify","Summarize"],"correct":2,"explanation":"Each queue is a possible class."},
+  {"exam":1,"question":"Which operation condenses a long meeting into three key points?","options":["Classify","Summarize","Clarify","Extract"],"correct":1,"explanation":"Keep the main decisions while reducing detail."},
+  {"exam":3,"question":"Which approach gives instructions without worked examples?","options":["Prompt chaining","Retrieval","Few-shot","Zero-shot"],"correct":3,"explanation":"Zero refers to the number of demonstrations."},
+  {"exam":4,"question":"Three labelled tickets precede a new ticket. Which technique is this?","options":["Retrieval","Zero-shot","Prompt chaining","Few-shot"],"correct":3,"explanation":"Demonstrations teach the mapping in context."},
+  {"exam":1,"question":"One call drafts and another edits the draft. Which pattern fits?","options":["Retrieval","Few-shot","Zero-shot","Prompt chaining"],"correct":3,"explanation":"Output from one step feeds the next."},
+  {"exam":2,"question":"Which technique supplies current policy excerpts from a search index?","options":["Retrieval","Prompt chaining","Zero-shot","Few-shot"],"correct":0,"explanation":"Search adds relevant external evidence at runtime."},
+  {"exam":4,"question":"Two valid categories overlap. What makes selection consistent?","options":["Versioning","Citation requirement","Counterexample","Tie-break rule"],"correct":3,"explanation":"State which label wins when both apply."},
+  {"exam":1,"question":"What illustrates that “cancelled by mistake” need not request cancellation?","options":["Citation requirement","Counterexample","Versioning","Tie-break rule"],"correct":1,"explanation":"A negative case challenges a keyword shortcut."},
+  {"exam":2,"question":"What lets reviewers trace each claim back to a paragraph?","options":["Versioning","Citation requirement","Counterexample","Tie-break rule"],"correct":1,"explanation":"Require source IDs next to claims."},
+  {"exam":3,"question":"How can a team reproduce last week’s exact template?","options":["Counterexample","Versioning","Tie-break rule","Citation requirement"],"correct":1,"explanation":"Store immutable revisions with run records."}
+]

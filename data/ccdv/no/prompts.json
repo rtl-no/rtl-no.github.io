@@ -1,0 +1,22 @@
+[
+  {"exam":4,"question":"Hvordan viser du en fin forskjell mellom to kategorier?","options":["Eksempler","Skilletegn","Lengdegrense","Regel for å avstå"],"correct":0,"explanation":"Vis to like inndata med ulike fasitsvar."},
+  {"exam":1,"question":"Modellen blander to innlimte rapporter. Hva markerer grensene?","options":["Regel for å avstå","Lengdegrense","Skilletegn","Eksempler"],"correct":2,"explanation":"Navngitte tagger skiller delene."},
+  {"exam":2,"question":"Et mobilkort har plass til 80 tegn. Hvilket krav bør instruksen angi?","options":["Eksempler","Skilletegn","Regel for å avstå","Lengdegrense"],"correct":3,"explanation":"Angi antall tegn og sjekk lengden i kode."},
+  {"exam":3,"question":"Hva bør styre svaret når belegg mangler?","options":["Lengdegrense","Regel for å avstå","Skilletegn","Eksempler"],"correct":1,"explanation":"Angi når modellen skal svare ukjent fremfor å gjette."},
+  {"exam":1,"question":"Hva skiller en orientering til styret fra en overlevering til utviklere?","options":["Format","Målgruppe","Oppgave","Kildegrunnlag"],"correct":1,"explanation":"Leserne avgjør ordvalg og detaljnivå."},
+  {"exam":2,"question":"Hva angir «sammenlign tilbudene»?","options":["Oppgave","Kildegrunnlag","Format","Målgruppe"],"correct":0,"explanation":"Verbet angir arbeidet som skal gjøres."},
+  {"exam":3,"question":"Hva bidrar de siterte prislistene med?","options":["Målgruppe","Format","Oppgave","Kildegrunnlag"],"correct":3,"explanation":"Prisene gir et faktisk sammenligningsgrunnlag."},
+  {"exam":4,"question":"Hva angir «svar med en Markdown-tabell»?","options":["Kildegrunnlag","Målgruppe","Oppgave","Format"],"correct":3,"explanation":"Instruksen styrer presentasjonen."},
+  {"exam":2,"question":"To byer har samme navn og landet er avgjørende. Hva bør assistenten gjøre først?","options":["Trekk ut","Klassifiser","Oppsummer","Be om avklaring"],"correct":3,"explanation":"Spør om landet før du velger by."},
+  {"exam":3,"question":"Hvilken operasjon kopierer nøyaktig fakturanummer?","options":["Trekk ut","Klassifiser","Be om avklaring","Oppsummer"],"correct":0,"explanation":"Behold verdien med eventuelle innledende nuller."},
+  {"exam":4,"question":"En sak skal til én kø fra en fast liste. Hvilken oppgave passer?","options":["Trekk ut","Be om avklaring","Klassifiser","Oppsummer"],"correct":2,"explanation":"Hver kø er en mulig klasse."},
+  {"exam":1,"question":"Hva gjør et langt møte om til tre hovedpunkter?","options":["Klassifiser","Oppsummer","Be om avklaring","Trekk ut"],"correct":1,"explanation":"Behold hovedbeslutningene og kutt detaljer."},
+  {"exam":3,"question":"Hvilken metode gir instruksjoner uten løste eksempler?","options":["Instruksjonskjede","Gjenfinning","Few-shot","Zero-shot"],"correct":3,"explanation":"Null viser til antall demonstrasjoner."},
+  {"exam":4,"question":"Tre merkede saker står før en ny sak. Hva kalles teknikken?","options":["Gjenfinning","Zero-shot","Instruksjonskjede","Few-shot"],"correct":3,"explanation":"Eksemplene viser sammenhengen i konteksten."},
+  {"exam":1,"question":"Ett kall lager utkast og et annet redigerer det. Hvilket mønster passer?","options":["Gjenfinning","Few-shot","Zero-shot","Instruksjonskjede"],"correct":3,"explanation":"Utdata fra ett trinn går inn i det neste."},
+  {"exam":2,"question":"Hva henter gjeldende regler fra en søkeindeks?","options":["Gjenfinning","Instruksjonskjede","Zero-shot","Few-shot"],"correct":0,"explanation":"Søk tilfører relevante kilder ved kjøring."},
+  {"exam":4,"question":"To gyldige kategorier overlapper. Hva gir konsekvente valg?","options":["Versjonskontroll","Kildekrav","Moteksempel","Prioritetsregel"],"correct":3,"explanation":"Angi hvilken kategori som vinner når begge passer."},
+  {"exam":1,"question":"Hva viser at «avbestilt ved en feil» ikke trenger å være en avbestilling?","options":["Kildekrav","Moteksempel","Versjonskontroll","Prioritetsregel"],"correct":1,"explanation":"Et negativt tilfelle utfordrer ren nøkkelordtolking."},
+  {"exam":2,"question":"Hva lar leseren spore hver påstand til et avsnitt?","options":["Versjonskontroll","Kildekrav","Moteksempel","Prioritetsregel"],"correct":1,"explanation":"Krev kilde-ID ved påstandene."},
+  {"exam":3,"question":"Hvordan gjenskaper teamet forrige ukes mal nøyaktig?","options":["Moteksempel","Versjonskontroll","Prioritetsregel","Kildekrav"],"correct":1,"explanation":"Lagre uforanderlige versjoner med kjøreloggen."}
+]

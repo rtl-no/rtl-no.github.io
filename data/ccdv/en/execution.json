@@ -1,0 +1,22 @@
+[
+  {"exam":2,"question":"Which block requests a local function call?","options":["is_error","tool_result","tool_use","tool_use_id"],"correct":2,"explanation":"Claude supplies a name, input and ID."},
+  {"exam":3,"question":"Which block wraps the function output?","options":["tool_use_id","is_error","tool_use","tool_result"],"correct":3,"explanation":"Place it in the next user message."},
+  {"exam":4,"question":"Which result field links a reply to a particular call?","options":["tool_result","tool_use_id","is_error","tool_use"],"correct":1,"explanation":"Copy the original tool_use block ID."},
+  {"exam":1,"question":"Which flag indicates a failed tool execution?","options":["tool_result","tool_use","tool_use_id","is_error"],"correct":3,"explanation":"Set it to true with a useful error description."},
+  {"exam":3,"question":"Two independent read-only lookups are slow. How can you reduce latency?","options":["Parallel","Sequential","Ask the user","Reject"],"correct":0,"explanation":"Overlap calls when neither depends on the other."},
+  {"exam":4,"question":"A quote depends on the first tool’s exchange rate. How should the calls run?","options":["Parallel","Ask the user","Reject","Sequential"],"correct":3,"explanation":"The second call needs the first result."},
+  {"exam":1,"question":"An unregistered function is requested. What should the dispatcher do?","options":["Ask the user","Parallel","Sequential","Reject"],"correct":3,"explanation":"Only registered functions may run."},
+  {"exam":2,"question":"A permitted booking lacks a date only the customer knows. What next?","options":["Sequential","Parallel","Reject","Ask the user"],"correct":3,"explanation":"Resolve missing intent before booking."},
+  {"exam":4,"question":"How should two parallel results be returned together?","options":["Separate user messages","System field","One user message","One assistant message"],"correct":2,"explanation":"Group all results in the immediately following user turn."},
+  {"exam":1,"question":"How should you replay Claude’s mixed text and tool request?","options":["System field","One assistant message","Separate user messages","One user message"],"correct":1,"explanation":"Keep all original assistant blocks together."},
+  {"exam":2,"question":"One of three concurrent tools failed. Where do all three outcomes go?","options":["One user message","One assistant message","System field","Separate user messages"],"correct":0,"explanation":"Include an error result alongside the successes."},
+  {"exam":3,"question":"Where does the application put its standing role instruction across tool rounds?","options":["One assistant message","One user message","Separate user messages","System field"],"correct":3,"explanation":"Keep durable instructions at request level."},
+  {"exam":1,"question":"A streamed JSON argument ends mid-string. What first?","options":["Deduplicate","Buffer","Redact","Stop"],"correct":1,"explanation":"Wait for a complete block before parsing."},
+  {"exam":2,"question":"The same payment operation is delivered twice. How do you prevent a second charge?","options":["Stop","Buffer","Redact","Deduplicate"],"correct":3,"explanation":"Persist a business operation key and reuse its outcome."},
+  {"exam":3,"question":"A diagnostic contains private contact details. What before returning it?","options":["Buffer","Stop","Deduplicate","Redact"],"correct":3,"explanation":"Strip unnecessary personal information."},
+  {"exam":4,"question":"The loop exhausted its hard budget. What must the dispatcher do?","options":["Deduplicate","Buffer","Redact","Stop"],"correct":3,"explanation":"Exit with an explicit incomplete outcome."},
+  {"exam":2,"question":"Which tool_use field holds parsed arguments?","options":["name","id","type","input"],"correct":3,"explanation":"Validate input before invocation."},
+  {"exam":3,"question":"Which field distinguishes two calls to the same tool in one turn?","options":["name","input","id","type"],"correct":2,"explanation":"Every invocation has its own identifier."},
+  {"exam":4,"question":"Which field selects the registered handler?","options":["id","type","name","input"],"correct":2,"explanation":"Match the function name against the allowlist."},
+  {"exam":1,"question":"Which field distinguishes a text block from a tool request?","options":["type","name","input","id"],"correct":0,"explanation":"Branch on the block type before reading fields."}
+]

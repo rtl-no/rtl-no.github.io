@@ -1,0 +1,22 @@
+[
+  {"exam":1,"question":"Hvilket felt identifiserer verktøyet ved ruting?","options":["description","name","input_schema","tool_choice"],"correct":1,"explanation":"Ruteren slår opp et registrert navn."},
+  {"exam":2,"question":"Hvor forklarer du når oppslag bør foretrekkes fremfor søk?","options":["name","input_schema","description","tool_choice"],"correct":2,"explanation":"Beskriv formål og unntak i tekst."},
+  {"exam":3,"question":"Hva angir strukturen på verktøyargumentene?","options":["input_schema","name","tool_choice","description"],"correct":0,"explanation":"Et JSON-skjema beskriver gyldige inndata."},
+  {"exam":4,"question":"Hvilket forespørselsfelt styrer valg av verktøy?","options":["name","description","input_schema","tool_choice"],"correct":3,"explanation":"Valg konfigureres separat fra definisjonene."},
+  {"exam":2,"question":"Hvilket nøkkelord gjør order_id obligatorisk?","options":["properties","additionalProperties","enum","required"],"correct":3,"explanation":"List opp obligatoriske nøkler i required."},
+  {"exam":3,"question":"Hvor angir du skjemaet for hvert navngitt felt?","options":["additionalProperties","enum","properties","required"],"correct":2,"explanation":"Properties kobler navn til delskjemaer."},
+  {"exam":4,"question":"Hva begrenser valuta til NOK eller EUR?","options":["required","properties","additionalProperties","enum"],"correct":3,"explanation":"Enum lister opp tillatte verdier."},
+  {"exam":1,"question":"Hvilket nøkkelord kan settes til false for å avvise ukjente nøkler?","options":["properties","required","additionalProperties","enum"],"correct":2,"explanation":"Dette stenger objektet for ekstra felt."},
+  {"exam":3,"question":"Hvilken tool_choice-type lar Claude avgjøre om et verktøy trengs?","options":["auto","none","tool","any"],"correct":0,"explanation":"Auto tillater et direkte svar."},
+  {"exam":4,"question":"Hvordan krever du et verktøy uten å velge hvilket i et støttet oppsett?","options":["any","tool","auto","none"],"correct":0,"explanation":"Any krever minst ett tilgjengelig verktøy."},
+  {"exam":1,"question":"Hvilken type krever et bestemt navngitt verktøy?","options":["none","any","tool","auto"],"correct":2,"explanation":"Kombiner tool med valgt navn."},
+  {"exam":2,"question":"Hvilken type blokkerer verktøybruk i denne runden?","options":["tool","none","any","auto"],"correct":1,"explanation":"None slår av valg for forespørselen."},
+  {"exam":4,"question":"Hvilken JSON-type bevarer ordrekoden 0042?","options":["string","array","integer","boolean"],"correct":0,"explanation":"Tallkonvertering fjerner innledende nuller."},
+  {"exam":1,"question":"Hvilken type utelukker desimaler for hele seter?","options":["boolean","string","integer","array"],"correct":2,"explanation":"Heltall har ingen brøkdel."},
+  {"exam":2,"question":"Hvilken type representerer et sant eller usant flagg for forhåndsvisning?","options":["array","boolean","string","integer"],"correct":1,"explanation":"En boolsk verdi har to sannhetsverdier."},
+  {"exam":3,"question":"Hvilken type bevarer en ordnet liste med vare-ID-er?","options":["string","array","integer","boolean"],"correct":1,"explanation":"Tabeller bevarer rekkefølgen og tillater flere elementer."},
+  {"exam":1,"question":"Hva avgjør om kunden kan lese denne ordren?","options":["Presisering","Tilgangskontroll","Validering","Sideinndeling"],"correct":1,"explanation":"Sjekk eierskap mot innlogget identitet."},
+  {"exam":2,"question":"Hva avviser 31. februar før kjøring?","options":["Tilgangskontroll","Presisering","Sideinndeling","Validering"],"correct":3,"explanation":"Sjekk kalenderdatoen i tillegg til teksttypen."},
+  {"exam":3,"question":"Hvordan kan søkeverktøyet levere 10 000 rader i begrensede porsjoner?","options":["Sideinndeling","Presisering","Validering","Tilgangskontroll"],"correct":0,"explanation":"Returner en markør for neste side."},
+  {"exam":4,"question":"To funksjoner sier begge «hent data». Hva gjør valget tydeligere?","options":["Validering","Presisering","Tilgangskontroll","Sideinndeling"],"correct":1,"explanation":"Gi hver et tydelig formål og eksempel."}
+]

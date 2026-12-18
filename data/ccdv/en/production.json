@@ -1,0 +1,22 @@
+[
+  {"exam":4,"question":"Which Anthropic HTTP status typically indicates an invalid request body?","options":["429","529","401","400"],"correct":3,"explanation":"Correct invalid fields before retrying."},
+  {"exam":1,"question":"Which status points to an invalid API key?","options":["400","529","401","429"],"correct":2,"explanation":"Authentication failed, so check configuration."},
+  {"exam":2,"question":"Which status indicates rate limiting?","options":["400","429","401","529"],"correct":1,"explanation":"Throttle demand and respect retry guidance."},
+  {"exam":3,"question":"Which Anthropic status signals temporary overload?","options":["401","529","429","400"],"correct":1,"explanation":"The service reports overloaded_error."},
+  {"exam":1,"question":"What increases delay after successive transient failures?","options":["Backoff","Jitter","Concurrency limit","Circuit breaker"],"correct":0,"explanation":"Exponential delays reduce repeated pressure."},
+  {"exam":2,"question":"What prevents clients retrying at exactly the same instant?","options":["Jitter","Backoff","Concurrency limit","Circuit breaker"],"correct":0,"explanation":"Random offsets spread retries over time."},
+  {"exam":3,"question":"Which pattern temporarily blocks calls to a persistently failing dependency?","options":["Circuit breaker","Backoff","Concurrency limit","Jitter"],"correct":0,"explanation":"An open circuit allows recovery before probing."},
+  {"exam":4,"question":"What caps in-flight calls at ten?","options":["Concurrency limit","Jitter","Backoff","Circuit breaker"],"correct":0,"explanation":"A semaphore can restrict simultaneous work."},
+  {"exam":2,"question":"What measures delay until the first generated fragment appears?","options":["Error rate","End-to-end latency","Time to first token","Throughput"],"correct":2,"explanation":"Measure from start to first output token."},
+  {"exam":3,"question":"What measures elapsed time until the whole task finishes?","options":["Time to first token","Error rate","End-to-end latency","Throughput"],"correct":2,"explanation":"Include tools, retries and final generation."},
+  {"exam":4,"question":"What measures completed tasks per second?","options":["End-to-end latency","Time to first token","Error rate","Throughput"],"correct":3,"explanation":"Count completions per time interval."},
+  {"exam":1,"question":"What measures the fraction of requests that fail?","options":["Throughput","Error rate","End-to-end latency","Time to first token"],"correct":1,"explanation":"Divide failed requests by attempts."},
+  {"exam":3,"question":"What exposes a new version to 2% of live users first?","options":["Canary","Batch","Rollback","Shadow run"],"correct":0,"explanation":"Start with limited live exposure and monitor."},
+  {"exam":4,"question":"What restores the previous known-good version after a regression?","options":["Canary","Batch","Shadow run","Rollback"],"correct":3,"explanation":"Revert to the validated deployment."},
+  {"exam":1,"question":"What tests mirrored traffic without serving candidate responses or executing writes?","options":["Shadow run","Rollback","Batch","Canary"],"correct":0,"explanation":"Isolate candidate output and side effects."},
+  {"exam":2,"question":"What groups thousands of independent overnight classifications for asynchronous processing?","options":["Rollback","Canary","Shadow run","Batch"],"correct":3,"explanation":"Submit jobs together when immediate replies are unnecessary."},
+  {"exam":4,"question":"Which response header helps support locate one API request?","options":["request-id","anthropic-version","content-type","retry-after"],"correct":0,"explanation":"Log this identifier alongside the failure."},
+  {"exam":1,"question":"Which header indicates how long to wait after rate limiting?","options":["retry-after","anthropic-version","content-type","request-id"],"correct":0,"explanation":"Use the server’s delay when provided."},
+  {"exam":2,"question":"Which HTTP header declares a JSON body’s media type?","options":["request-id","anthropic-version","content-type","retry-after"],"correct":2,"explanation":"Use application/json for a JSON request."},
+  {"exam":3,"question":"Which direct API request header selects the Anthropic API version?","options":["request-id","content-type","retry-after","anthropic-version"],"correct":3,"explanation":"The version header identifies the API contract separately from the model."}
+]

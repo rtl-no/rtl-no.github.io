@@ -1,0 +1,22 @@
+[
+  {"exam":3,"question":"Where does a deployment select the model ID?","options":["messages","max_tokens","model","system"],"correct":2,"explanation":"The ID routes the request to a model."},
+  {"exam":4,"question":"Which field caps generation per call?","options":["model","max_tokens","messages","system"],"correct":1,"explanation":"This ceiling applies to output, not the history."},
+  {"exam":1,"question":"Where should persistent role instructions go in a standard Messages request?","options":["messages","system","model","max_tokens"],"correct":1,"explanation":"Instructions have a dedicated top-level field."},
+  {"exam":2,"question":"What must include the earlier turns for a stateless follow-up?","options":["model","max_tokens","system","messages"],"correct":3,"explanation":"The caller supplies the conversation in order."},
+  {"exam":4,"question":"Which role carries the customer question?","options":["assistant","user","tool","system"],"correct":1,"explanation":"External input uses the user role."},
+  {"exam":1,"question":"Which role preserves Claude’s previous reply?","options":["assistant","user","tool","system"],"correct":0,"explanation":"The assistant role identifies model output."},
+  {"exam":2,"question":"Which role carries a client tool result in Messages?","options":["user","assistant","system","tool"],"correct":0,"explanation":"The result is a block inside a user turn."},
+  {"exam":3,"question":"Which role contains Claude’s request to invoke a tool?","options":["tool","user","assistant","system"],"correct":2,"explanation":"Claude emits tool_use as assistant content."},
+  {"exam":1,"question":"Which stop reason indicates a natural finish?","options":["tool_use","max_tokens","stop_sequence","end_turn"],"correct":3,"explanation":"Claude finished the turn on its own."},
+  {"exam":2,"question":"The output budget cut a sentence short. Which stop reason fits?","options":["end_turn","tool_use","stop_sequence","max_tokens"],"correct":3,"explanation":"The generation reached its token ceiling."},
+  {"exam":3,"question":"Which stop reason prompts a client tool dispatcher to act?","options":["max_tokens","tool_use","end_turn","stop_sequence"],"correct":1,"explanation":"The response requests external execution."},
+  {"exam":4,"question":"A configured delimiter ended generation. Which stop reason explains it?","options":["max_tokens","stop_sequence","tool_use","end_turn"],"correct":1,"explanation":"A matching custom sequence triggers this stop."},
+  {"exam":2,"question":"Which response field reports token counts?","options":["content","usage","stop_reason","id"],"correct":1,"explanation":"Usage separates input and output accounting."},
+  {"exam":3,"question":"Where should a renderer iterate over text and tool blocks?","options":["usage","content","stop_reason","id"],"correct":1,"explanation":"Content is an ordered array of typed blocks."},
+  {"exam":4,"question":"Which top-level field identifies the returned message itself?","options":["usage","stop_reason","id","content"],"correct":2,"explanation":"A message ID distinguishes replies from one another."},
+  {"exam":1,"question":"Which field distinguishes truncation from natural completion?","options":["usage","stop_reason","content","id"],"correct":1,"explanation":"Length alone cannot tell why output ended."},
+  {"exam":3,"question":"Which stream event opens the message envelope?","options":["message_start","message_stop","content_block_delta","content_block_stop"],"correct":0,"explanation":"Initial metadata arrives before the blocks."},
+  {"exam":4,"question":"Which event carries incremental text?","options":["content_block_stop","message_start","message_stop","content_block_delta"],"correct":3,"explanation":"Deltas extend the current block."},
+  {"exam":1,"question":"Which event closes one block while others may follow?","options":["message_start","content_block_stop","message_stop","content_block_delta"],"correct":1,"explanation":"Block boundaries are local to a content index."},
+  {"exam":2,"question":"Which normal event ends the entire message stream?","options":["content_block_delta","content_block_stop","message_stop","message_start"],"correct":2,"explanation":"The final message event follows the blocks."}
+]

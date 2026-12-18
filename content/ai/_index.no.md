@@ -8,6 +8,10 @@ cascade:
   type: ai-development
 last_reviewed: "10. desember 2026"
 paths:
+  - title: "Claude Developer Foundations"
+    text: "Bygg en ordreassistent i ti øvelser og test kunnskapen med 200 egenproduserte spørsmål."
+    url: "/ai/claude-developer/"
+    cta: "Start forberedelsene til CCDV-F"
   - title: "AI i utviklingsløpet (AI SDLC)"
     text: "Hvordan fordeler du arbeidet mellom folk, agenter og CI, og hvordan finner du ut om en pilot er verdt å videreføre?"
     url: "/ai/ai-sdlc/"

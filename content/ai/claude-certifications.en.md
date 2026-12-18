@@ -14,6 +14,8 @@ official_sources:
     url: "https://academy.claude.com/help"
 ---
 
+Preparing for CCDV-F? [Follow the Developer Foundations learning path](/en/ai/claude-developer/) with ten hands-on lessons and 200 practice questions. [Pearson’s current exam list](https://www.pearsonvue.com/us/en/anthropic.html) also includes Developer Professional (CCDV-P) in addition to the four credentials described here.
+
 ## Who can take the exams?
 
 The four certification exams are open to practitioners registered through an organization in the **Claude Partner Network**. If your firm is a member, ask its partner administrator for access to the **Anthropic Partner Academy**, where each credential has preparation courses. A firm can apply to join the network and then register its practitioners. If you are learning independently, the public **Claude Academy** is open to you. [Claude Partner Network](https://claude.com/partners) · [Public course catalogue](https://academy.claude.com/)

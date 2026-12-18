@@ -8,6 +8,10 @@ cascade:
   type: ai-development
 last_reviewed: "10 December 2026"
 paths:
+  - title: "Claude Developer Foundations"
+    text: "Build an order assistant in ten labs and test your knowledge with 200 original practice questions."
+    url: "/ai/claude-developer/"
+    cta: "Start preparing for CCDV-F"
   - title: "AI in the software lifecycle (AI SDLC)"
     text: "How do people, agents and CI share delivery work, and how can a team tell whether an AI pilot is worth continuing?"
     url: "/ai/ai-sdlc/"

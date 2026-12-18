@@ -1,0 +1,22 @@
+[
+  {"exam":3,"question":"En klassifikator sender faktura og levering til ulike funksjoner. Hvilket mønster?","options":["Ruting","Kjeding","Evaluering og forbedring","Parallellisering"],"correct":0,"explanation":"En kategori velger neste gren."},
+  {"exam":4,"question":"Hvilket mønster følger en fast flyt med oversetting og så korrektur?","options":["Kjeding","Parallellisering","Evaluering og forbedring","Ruting"],"correct":0,"explanation":"Hvert trinn bruker forrige resultat."},
+  {"exam":1,"question":"Fem uavhengige vurderinger kjøres samtidig. Hvilket mønster?","options":["Evaluering og forbedring","Kjeding","Parallellisering","Ruting"],"correct":2,"explanation":"Samtidig arbeid reduserer ventetiden."},
+  {"exam":2,"question":"En kritiker vurderer utkast som forbedres til kravene nås. Hvilket mønster?","options":["Kjeding","Ruting","Parallellisering","Evaluering og forbedring"],"correct":3,"explanation":"Tilbakemeldinger styrer gjentatte forbedringer."},
+  {"exam":4,"question":"Alle fem modelltrinn og rekkefølgen er kjent. Hva minimerer planlegging?","options":["Selvstendig agent","Manuell vurdering","Direkte funksjon","Fast arbeidsflyt"],"correct":3,"explanation":"Kod rekkefølgen én gang."},
+  {"exam":1,"question":"En undersøkelse krever uforutsigbare søk ut fra funn. Hva tilpasser seg dynamisk?","options":["Selvstendig agent","Direkte funksjon","Fast arbeidsflyt","Manuell vurdering"],"correct":0,"explanation":"Agenten velger neste handling ut fra funn."},
+  {"exam":2,"question":"En omstridt refusjon krever lederens signatur. Hvilken kontroll gjelder?","options":["Selvstendig agent","Direkte funksjon","Manuell vurdering","Fast arbeidsflyt"],"correct":2,"explanation":"Send avgjørelsen til en person med fullmakt."},
+  {"exam":3,"question":"Hva er enkleste pålitelige måte å summere to kjente heltall på?","options":["Fast arbeidsflyt","Direkte funksjon","Manuell vurdering","Selvstendig agent"],"correct":1,"explanation":"Bruk aritmetikk uten modellkall."},
+  {"exam":1,"question":"Hva tillater høyst åtte runder?","options":["Tidsfrist","Trinngrense","Kostnadsgrense","Syklusdetektor"],"correct":1,"explanation":"Tell hver runde også etter feil."},
+  {"exam":2,"question":"Hva håndhever 30 sekunders samlet kjøretid?","options":["Kostnadsgrense","Trinngrense","Tidsfrist","Syklusdetektor"],"correct":2,"explanation":"Send gjenværende tid videre til hvert kall."},
+  {"exam":3,"question":"Hva begrenser utgifter på tvers av ulikt prisede modeller?","options":["Syklusdetektor","Trinngrense","Kostnadsgrense","Tidsfrist"],"correct":2,"explanation":"Summer kostnader og sett av til neste kall."},
+  {"exam":4,"question":"Hva oppdager A-B-A-B uten endret tilstand?","options":["Trinngrense","Kostnadsgrense","Tidsfrist","Syklusdetektor"],"correct":3,"explanation":"Sammenlign handlinger og funn på tvers av rundene."},
+  {"exam":2,"question":"Hvem deler et dynamisk prosjekt i deloppgaver?","options":["Delagent","Koordinator","Kontrollpunkt","Kontrollør"],"correct":1,"explanation":"Koordinatoren fordeler arbeid og samler svar."},
+  {"exam":3,"question":"Hvem utfører én delegert undersøkelse?","options":["Kontrollør","Delagent","Kontrollpunkt","Koordinator"],"correct":1,"explanation":"En delagent leverer avgrensede funn."},
+  {"exam":4,"question":"Hvilken rolle sjekker sluttproduktet uavhengig mot kravene?","options":["Kontrollør","Delagent","Koordinator","Kontrollpunkt"],"correct":0,"explanation":"Kontroller produktet med observerbare kriterier."},
+  {"exam":1,"question":"Hva lar prosessen fortsette etter krasj?","options":["Kontrollør","Delagent","Kontrollpunkt","Koordinator"],"correct":2,"explanation":"Lagre fullførte trinn og gjenstående arbeid."},
+  {"exam":3,"question":"Hva er «sjekk lageret, gi så tilbud»?","options":["Akseptansetest","Handling","Plan","Observasjon"],"correct":2,"explanation":"Det beskriver planlagte trinn."},
+  {"exam":4,"question":"Hva er det å utføre inventory.lookup?","options":["Plan","Akseptansetest","Handling","Observasjon"],"correct":2,"explanation":"Kjøring samhandler med omgivelsene."},
+  {"exam":1,"question":"Lagertjenesten melder seks enheter. Hva er dette i løkken?","options":["Handling","Plan","Observasjon","Akseptansetest"],"correct":2,"explanation":"Et eksternt resultat gir agenten ny kunnskap."},
+  {"exam":2,"question":"Hva sjekker at tilbudt antall aldri overstiger observert beholdning?","options":["Observasjon","Plan","Handling","Akseptansetest"],"correct":3,"explanation":"En sammenligning bekrefter et sluttkrav."}
+]

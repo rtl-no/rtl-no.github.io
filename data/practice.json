@@ -1,0 +1,40 @@
+{
+  "en": {
+    "questions_label": "questions",
+    "domains_label": "topics",
+    "reviewed_label": "Last reviewed",
+    "last_reviewed": "18 December 2026",
+    "answered_label": "answered",
+    "correct_label": "Correct",
+    "wrong_label": "Incorrect",
+    "unanswered_label": "Unanswered",
+    "submit_label": "Submit test",
+    "reset_label": "Reset",
+    "result_label": "Result",
+    "result_note": "85% is a study target. These original questions and scores are independent of Anthropic’s exam.",
+    "official_label": "Claude Academy",
+    "all_tests_label": "All lessons and tests",
+    "source": "Review",
+    "pass_message": "Target reached. Explain any guesses before moving on.",
+    "review_message": "Review missed questions and repeat the relevant labs."
+  },
+  "no": {
+    "questions_label": "spørsmål",
+    "domains_label": "tema",
+    "reviewed_label": "Sist gjennomgått",
+    "last_reviewed": "18. desember 2026",
+    "answered_label": "besvart",
+    "correct_label": "Riktig",
+    "wrong_label": "Feil",
+    "unanswered_label": "Ubesvart",
+    "submit_label": "Lever testen",
+    "reset_label": "Nullstill",
+    "result_label": "Resultat",
+    "result_note": "85 % er et øvingsmål. Oppgavene er egenproduserte og poengsummen er uavhengig av Anthropics eksamen.",
+    "official_label": "Claude Academy",
+    "all_tests_label": "Alle leksjoner og tester",
+    "source": "Les om",
+    "pass_message": "Målet er nådd. Forklar svarene du gjettet på før du går videre.",
+    "review_message": "Gå gjennom feilene og gjør de aktuelle øvelsene på nytt."
+  }
+}

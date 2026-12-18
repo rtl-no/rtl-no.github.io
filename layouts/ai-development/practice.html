@@ -1,0 +1,23 @@
+{{ define "main" }}
+  {{ $lang := site.Language.Lang }}
+  {{ $questions := slice }}
+  {{ $domains := slice }}
+  {{ range $topic, $bank := index hugo.Data.ccdv $lang }}
+    {{ if or $.Params.exam (eq $.Params.topic $topic) }}
+      {{ $lesson := site.GetPage (printf "/ai/claude-developer/%s" $topic) }}
+      {{ $domains = $domains | append $lesson.Title }}
+      {{ range $bank }}
+        {{ if or (not $.Params.exam) (eq (int .exam) $.Params.exam) }}
+          {{ $questions = $questions | append (merge . (dict "domain" $lesson.Title "reference" $lesson.RelPermalink "reference_label" $lesson.Title)) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $expected := cond (isset .Params "exam") 50 20 }}
+  {{ if ne (len $questions) $expected }}
+    {{ errorf "%s requires %d questions, found %d" .RelPermalink $expected (len $questions) }}
+  {{ end }}
+  {{ $labels := index hugo.Data.practice $lang }}
+  {{ $params := merge $labels .Params (dict "questions" (shuffle $questions) "domains" $domains "provider" "Claude" "back" "/ai/claude-developer" "exam_code" "CCDV-F" "pass_percent" 85 "official_url" "https://academy.claude.com/courses/building-with-the-claude-api") }}
+  {{ partial "practice-test.html" (dict "Title" .Title "Params" $params) }}
+{{ end }}

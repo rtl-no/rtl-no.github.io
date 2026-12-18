@@ -14,6 +14,8 @@ official_sources:
     url: "https://academy.claude.com/help"
 ---
 
+Skal du ta CCDV-F? [Følg læringsløpet for Developer Foundations](/no/ai/claude-developer/) med ti praktiske leksjoner og 200 øvingsspørsmål. [Eksamenslisten hos Pearson](https://www.pearsonvue.com/us/en/anthropic.html) omfatter også Developer Professional (CCDV-P) i tillegg til de fire sertifiseringene som omtales her.
+
 ## Hvem kan ta eksamen?
 
 De fire sertifiseringseksamenene er åpne for fagpersoner som er registrert gjennom en virksomhet i **Claude Partner Network**. Er virksomheten din medlem, kan du be den partneransvarlige om tilgang til **Anthropic Partner Academy**. Der finnes det forberedende kurs til hver eksamen. Virksomheter kan søke om medlemskap og deretter registrere sine fagpersoner. Lærer du på egen hånd, er kursene i **Claude Academy** åpne for deg. [Claude Partner Network](https://claude.com/partners) · [Åpen kurskatalog](https://academy.claude.com/)

@@ -1,0 +1,22 @@
+[
+  {"exam":2,"question":"Hvilken blokk ber om et lokalt funksjonskall?","options":["is_error","tool_result","tool_use","tool_use_id"],"correct":2,"explanation":"Claude oppgir navn, inndata og ID."},
+  {"exam":3,"question":"Hvilken blokk pakker inn funksjonsresultatet?","options":["tool_use_id","is_error","tool_use","tool_result"],"correct":3,"explanation":"Legg den i neste user-melding."},
+  {"exam":4,"question":"Hvilket resultatfelt kobler et svar til et bestemt kall?","options":["tool_result","tool_use_id","is_error","tool_use"],"correct":1,"explanation":"Kopier ID-en fra den opprinnelige tool_use-blokken."},
+  {"exam":1,"question":"Hvilket flagg angir mislykket verktøykjøring?","options":["tool_result","tool_use","tool_use_id","is_error"],"correct":3,"explanation":"Sett det til true med en nyttig feilbeskrivelse."},
+  {"exam":3,"question":"To uavhengige leseoppslag er trege. Hvordan kutter du ventetiden?","options":["Parallelt","Sekvensielt","Spør brukeren","Avvis"],"correct":0,"explanation":"Kjør samtidig når kallene er uavhengige."},
+  {"exam":4,"question":"Et tilbud trenger valutakursen fra første verktøy. Hvordan kjøres kallene?","options":["Parallelt","Spør brukeren","Avvis","Sekvensielt"],"correct":3,"explanation":"Andre kall trenger første resultat."},
+  {"exam":1,"question":"En uregistrert funksjon etterspørres. Hva bør ruteren gjøre?","options":["Spør brukeren","Parallelt","Sekvensielt","Avvis"],"correct":3,"explanation":"Bare registrerte funksjoner kan kjøres."},
+  {"exam":2,"question":"En tillatt bestilling mangler en dato bare kunden kjenner. Hva nå?","options":["Sekvensielt","Parallelt","Avvis","Spør brukeren"],"correct":3,"explanation":"Avklar ønsket før bestilling."},
+  {"exam":4,"question":"Hvordan returneres to parallelle resultater samlet?","options":["Separate user-meldinger","Systemfelt","Én user-melding","Én assistant-melding"],"correct":2,"explanation":"Samle alle resultatene i neste user-replikk."},
+  {"exam":1,"question":"Hvordan gjengir du Claudes kombinerte tekst og verktøyforespørsel?","options":["Systemfelt","Én assistant-melding","Separate user-meldinger","Én user-melding"],"correct":1,"explanation":"Behold alle opprinnelige assistant-blokker samlet."},
+  {"exam":2,"question":"Ett av tre samtidige verktøy feilet. Hvor plasseres alle tre utfallene?","options":["Én user-melding","Én assistant-melding","Systemfelt","Separate user-meldinger"],"correct":0,"explanation":"Legg feilresultatet sammen med de vellykkede."},
+  {"exam":3,"question":"Hvor legger programmet den faste rolleinstruksen gjennom verktøyrundene?","options":["Én assistant-melding","Én user-melding","Separate user-meldinger","Systemfelt"],"correct":3,"explanation":"Behold faste instrukser på forespørselsnivå."},
+  {"exam":1,"question":"Et strømmet JSON-argument stopper midt i en streng. Hva gjør du først?","options":["Fjern duplikater","Samle i buffer","Sladd","Stans"],"correct":1,"explanation":"Vent på en hel blokk før tolking."},
+  {"exam":2,"question":"Samme betaling leveres to ganger. Hvordan hindrer du dobbelt trekk?","options":["Stans","Samle i buffer","Sladd","Fjern duplikater"],"correct":3,"explanation":"Lagre en operasjonsnøkkel og gjenbruk utfallet."},
+  {"exam":3,"question":"En feilmelding inneholder private kontaktdata. Hva gjør du før retur?","options":["Samle i buffer","Stans","Fjern duplikater","Sladd"],"correct":3,"explanation":"Fjern unødvendige personopplysninger."},
+  {"exam":4,"question":"Løkken har brukt opp den absolutte grensen. Hva må ruteren gjøre?","options":["Fjern duplikater","Samle i buffer","Sladd","Stans"],"correct":3,"explanation":"Avslutt med tydelig beskjed om ufullført arbeid."},
+  {"exam":2,"question":"Hvilket tool_use-felt inneholder tolkede argumenter?","options":["name","id","type","input"],"correct":3,"explanation":"Valider input før kjøring."},
+  {"exam":3,"question":"Hvilket felt skiller to kall til samme verktøy i én runde?","options":["name","input","id","type"],"correct":2,"explanation":"Hvert kall har sin egen identifikator."},
+  {"exam":4,"question":"Hvilket felt velger registrert funksjon?","options":["id","type","name","input"],"correct":2,"explanation":"Sjekk funksjonsnavnet mot listen over tillatte funksjoner."},
+  {"exam":1,"question":"Hvilket felt skiller en tekstblokk fra et verktøykall?","options":["type","name","input","id"],"correct":0,"explanation":"Velg behandling ut fra blokktypen før du leser feltene."}
+]
