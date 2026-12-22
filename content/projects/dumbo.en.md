@@ -5,15 +5,17 @@ layout: game
 years: "2026"
 status: Active
 weight: 60
-summary: "Take our Pomeranian Dumbo for a walk through Hovseter in Oslo and help him sniff out ten hidden treasures."
+summary: "Explore Hovseter in Oslo with Dumbo the Pomeranian and his friend Millie the Yorkshire Terrier. Help Dumbo sniff out ten hidden treasures."
 game_url: "/games/dumbo/"
 play_label: "Play Dumbo’s Adventures"
 hero_image: "images/dumbo.webp"
-hero_alt: "Dumbo, a fluffy orange Pomeranian, on a path between the flower beds at Setra in the game."
+hero_alt: "Dumbo, an orange Pomeranian, and Millie, a silver and tan Yorkshire Terrier, together at Setra in the game."
 tags: ["Games", "Three.js", "Hovseter"]
 ---
 
 Start at Setra and open **Finds** to see what Dumbo is looking for today. Follow the first clue, then walk up to the treasure so Dumbo can pick it up.
+
+Millie trots alongside Dumbo. Stop for a moment and watch her sniff around, then take off down the path and see how quickly she catches up. She comes along when you use the map, too.
 
 Each new hunt sends all ten treasures to different areas. Each area has three hiding spots, and the spot changes too. Press **N** to visit Hov-Meklenborg barnehage behind Hovseterveien 64. Will the clue lead you to the slide, the red building or the swings?
 
