@@ -25,6 +25,12 @@ Bruk **piltastene** eller **WASD** for å gå og hold **Shift** inne for å løp
 
 Spillet er på engelsk og kjører i nettlesere med WebGL 2. Funnene dine blir borte når du laster siden på nytt eller lukker den.
 
+## En tur forbi skolene
+
+Gå over gangbrua ved Hovseter stasjon til Huseby skole (**J**). Stå på basketballbanen og se opp. Finner du klokka på den gule skolebygningen?
+
+I den andre enden av kartet kan du følge gangveiene gjennom Hovseterdalen til Voksen kirkegård (**K**). Gå østover til Voksen skole (**L**) og se om du finner veien rundt hele skolen og tilbake til inngangen.
+
 ## Bakken ned til Hovseterdalen
 
 Jeg ville at det skulle kjennes riktig å gå ned bakken til Hovseterdalen. Trykk på **H** og følg gangveien rett frem. Høydeprofilen viser at Dumbo går omtrent 26 høydemeter ned til stikrysset i dalen.
