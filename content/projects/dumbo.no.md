@@ -5,15 +5,17 @@ layout: game
 years: "2026"
 status: Aktiv
 weight: 60
-summary: "Bli med pomeranianen vår, Dumbo, på tur gjennom Hovseter i Oslo og hjelp ham å snuse opp ti skjulte skatter."
+summary: "Bli med pomeranianen Dumbo og venninnen hans, yorkshireterrieren Millie, på tur gjennom Hovseter i Oslo. Hjelp Dumbo å snuse opp ti skjulte skatter."
 game_url: "/games/dumbo/"
 play_label: "Spill Dumbo’s Adventures"
 hero_image: "images/dumbo.webp"
-hero_alt: "Dumbo, en liten oransje pomeranian, på gangveien mellom blomsterbedene på Setra i spillet."
+hero_alt: "Den oransje pomeranianen Dumbo og den sølvgrå og gyllenbrune yorkshireterrieren Millie sammen på Setra i spillet."
 tags: ["Spill", "Three.js", "Hovseter"]
 ---
 
 Start på Setra og åpne **Finds** for å se hva Dumbo leter etter i dag. Følg det første hintet og gå bort til skatten, så plukker Dumbo den opp.
+
+Millie traver ved siden av Dumbo. Stopp litt og se henne snuse rundt. Løp så av gårde og se hvor fort hun tar ham igjen. Hun blir også med når du bruker kartet.
 
 For hver ny skattejakt flytter alle de ti skattene til nye områder. Hvert område har tre gjemmesteder, og spillet velger et nytt hver gang. Trykk på **N** for å besøke Hov-Meklenborg barnehage bak Hovseterveien 64. Fører hintet deg til sklia, det røde huset eller huskene?
 
