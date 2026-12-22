@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Active
 weight: 60
-summary: "Take our Pomeranian Dumbo for a walk through Hovseter in Oslo and help him sniff out eight hidden treasures."
+summary: "Take our Pomeranian Dumbo for a walk through Hovseter in Oslo and help him sniff out ten hidden treasures."
 game_url: "/games/dumbo/"
 play_label: "Play Dumbo’s Adventures"
 hero_image: "images/dumbo.webp"
@@ -13,9 +13,9 @@ hero_alt: "Dumbo, a fluffy orange Pomeranian, on a path between the flower beds 
 tags: ["Games", "Three.js", "Hovseter"]
 ---
 
-The game starts at Setra. Look for the white balconies and see if you can spot a tennis ball along the path. Walk up to it and Dumbo will pick it up. That leaves seven more treasures, including one at each of the three schools.
+The game starts at Setra. Look for the white balconies and see if you can spot a tennis ball along the path. Walk up to it and Dumbo will pick it up. That leaves nine more treasures, including one at each of the three schools.
 
-For a short detour, press **N** to visit Hov-Meklenborg barnehage behind Hovseterveien 64. Look for the dark timber building and follow the path uphill to the red one.
+Press **N** to visit Hov-Meklenborg barnehage behind Hovseterveien 64. Can Dumbo find the blue bucket in the sand by the dark timber building?
 
 ## Follow Dumbo’s nose
 
@@ -34,7 +34,7 @@ Press **G** to visit the new park at Hovseter skole. Can you find the two table 
 
 Cross the footbridge at Hovseter station to reach Huseby skole (**J**). Look up from the basketball court to find the clock on the yellow school building.
 
-At the other end of the map, follow the paths through Hovseterdalen to Voksen kirkegård (**K**). Head east to Voksen skole (**L**) and see if you can walk all the way around the school and back to the entrance.
+At the other end of the map, follow the paths through Hovseterdalen to Voksen kirkegård (**K**). Stay on the path and look for a little wooden robin near a bench. Then head east to Voksen skole (**L**) and see if you can walk all the way around the school and back to the entrance.
 
 ## Getting the hill right
 
