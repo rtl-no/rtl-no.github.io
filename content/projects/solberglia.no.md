@@ -1,0 +1,32 @@
+---
+title: "Jul i Solberglia"
+translationKey: project-solberglia
+layout: game
+years: "2026"
+status: Aktiv
+weight: 62
+summary: "Hvem skal gå først, Dumbo eller nissen? Lever gaver til 203 hytter i Solberglia i Trysil og finn de 40 gullbjellene som alvene har mistet."
+game_url: "/games/solberglia/"
+play_label: "Spill Jul i Solberglia"
+hero_image: "images/solberglia.png"
+hero_alt: "Dumbo i nissedrakt og julenissen vinker ved den julepyntede porten til Solberglia."
+tags: ["Spill", "Three.js", "Trysil"]
+---
+
+Turen starter ved den nedre bommen på Solberglivegen. Velg hvem som skal gå først. Den andre følger etter gjennom snøen.
+
+Se etter en stjerne over postkassen. Når du kommer nær nok, flyr en gave fra sekken til nissen og lander på trappa. Nissen leverer også når Dumbo leder an. Hver hytte gir 100 poeng én gang, og hver gullbjelle på veien gir 25 poeng.
+
+## Finn hytta
+
+Trykk **M** for å åpne kartet. Skriv inn et hyttenummer eller velg et mål på kartet. Pilen viser retningen i luftlinje. Du kan også hoppe rett til Solberglia 1, 2 eller 3.
+
+- Gå med **WASD** eller piltastene. Hold **Shift** inne for å løpe.
+- Dra for å se deg rundt. På mobilen bruker du styrespaken og sveiper for å snu deg.
+- Trykk **C** for å bytte figur og **Esc** for å ta pause.
+
+Spillet krever WebGL 2 og lagrer fremdriften i nettleseren.
+
+Veiene og hytteplasseringene bygger på [Østby Utmarkslags oversiktskart](https://ostby-utmarkslag.no/filer/Org_kart_SolbRysk.pdf), [OpenStreetMap](https://www.openstreetmap.org/copyright) og kart- og høydedata fra [Kartverket](https://www.kartverket.no/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hyttene, vannløpene og porten er forenklet. Antallet leveringssteder er et anslag basert på kartlagte bygg.
+
+Bli med på skattejakt med [Dumbo og Millie på Hovseter](/games/dumbo/) eller [Kaos og Dumbo på Torshov](/games/kaos/).
