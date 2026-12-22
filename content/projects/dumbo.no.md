@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Aktiv
 weight: 60
-summary: "Bli med pomeranianen vår, Dumbo, på tur gjennom Hovseter i Oslo og hjelp ham å snuse opp åtte skjulte skatter."
+summary: "Bli med pomeranianen vår, Dumbo, på tur gjennom Hovseter i Oslo og hjelp ham å snuse opp ti skjulte skatter."
 game_url: "/games/dumbo/"
 play_label: "Spill Dumbo’s Adventures"
 hero_image: "images/dumbo.webp"
@@ -13,9 +13,9 @@ hero_alt: "Dumbo, en liten oransje pomeranian, på gangveien mellom blomsterbede
 tags: ["Spill", "Three.js", "Hovseter"]
 ---
 
-Turen starter på Setra. Se etter de hvite balkongene. Får du øye på en tennisball langs gangveien? Gå bort til ballen, så plukker Dumbo den opp. Da har du sju skatter igjen å finne. Én er gjemt ved hver av de tre skolene.
+Turen starter på Setra. Se etter de hvite balkongene. Får du øye på en tennisball langs gangveien? Gå bort til ballen, så plukker Dumbo den opp. Da har du ni skatter igjen å finne. Én er gjemt ved hver av de tre skolene.
 
-Trykk på **N** for en liten avstikker til Hov-Meklenborg barnehage bak Hovseterveien 64. Se etter det mørke trehuset og følg stien opp til det røde huset.
+Trykk på **N** for å besøke Hov-Meklenborg barnehage bak Hovseterveien 64. Klarer Dumbo å finne den blå bøtta i sanden ved det mørke trehuset?
 
 ## La Dumbo følge lukten
 
@@ -34,7 +34,7 @@ Trykk på **G** for å besøke den nye skoleparken på Hovseter skole. Finner du
 
 Gå over gangbrua ved Hovseter stasjon til Huseby skole (**J**). Stå på basketballbanen og se opp. Finner du klokka på den gule skolebygningen?
 
-I den andre enden av kartet kan du følge gangveiene gjennom Hovseterdalen til Voksen kirkegård (**K**). Gå østover til Voksen skole (**L**) og se om du finner veien rundt hele skolen og tilbake til inngangen.
+I den andre enden av kartet kan du følge gangveiene gjennom Hovseterdalen til Voksen kirkegård (**K**). Følg stien og se etter en liten rødstrupe av tre ved en benk. Gå så østover til Voksen skole (**L**) og se om du finner veien rundt hele skolen og tilbake til inngangen.
 
 ## Bakken ned til Hovseterdalen
 
