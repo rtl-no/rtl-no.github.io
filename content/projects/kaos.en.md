@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Active
 weight: 61
-summary: "Sniff out 17 treasures with Kaos and Dumbo, ride the blue tram and climb with Alexandra at Klatreverket Torshov."
+summary: "Sniff out 17 treasures with Kaos and Dumbo, ride the blue tram and climb with Alex at Klatreverket Torshov."
 game_url: "/games/kaos/"
 play_label: "Play Kaos’s Adventures"
 hero_image: "images/kaos.jpg"
@@ -17,11 +17,11 @@ Start at the crossing of Omsens gate and Hegermanns gate. Look up for the curved
 
 Open **Finds** to pick a clue. Choose **Sniff** beside an item to follow the golden paw prints, then walk up to it to collect it. Can you find the lightning cape, the paint palette and the chef’s hat in one walk?
 
-## Climb with Alexandra
+## Climb with Alex
 
-Press **C** or choose **Klatreverket Torshov** on the map. Search the courtyard at Myrens Verksted for Alexandra’s climbing shoes, chalk bag and carabiner. Each has a new hiding place every round.
+Press **C** or choose **Klatreverket Torshov** on the map. Search the courtyard at Myrens Verksted for Alex’s climbing shoes, chalk bag and carabiner. Each has a new hiding place every round.
 
-Choose **Climb as Alexandra** or press **F**. Follow the purple holds up the wall using the left and right arrows or the on-screen buttons. Try a new route at the top, or choose **Back to dogs** to continue the hunt. The outdoor climbing wall was designed for the game.
+Choose **Climb as Alex** or press **F**. Follow the purple holds up the wall using the left and right arrows or the on-screen buttons. Try a new route at the top, or choose **Back to dogs** to continue the hunt. The outdoor climbing wall was designed for the game.
 
 ## Ride the tram
 
