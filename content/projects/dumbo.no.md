@@ -13,9 +13,9 @@ hero_alt: "Dumbo, en liten oransje pomeranian, på gangveien mellom blomsterbede
 tags: ["Spill", "Three.js", "Hovseter"]
 ---
 
-Turen starter på Setra. Se etter de hvite balkongene. Får du øye på en tennisball langs gangveien? Gå bort til ballen, så plukker Dumbo den opp. Da har du ni skatter igjen å finne. Én er gjemt ved hver av de tre skolene.
+Start på Setra og åpne **Finds** for å se hva Dumbo leter etter i dag. Følg det første hintet og gå bort til skatten, så plukker Dumbo den opp.
 
-Trykk på **N** for å besøke Hov-Meklenborg barnehage bak Hovseterveien 64. Klarer Dumbo å finne den blå bøtta i sanden ved det mørke trehuset?
+For hver ny skattejakt flytter alle de ti skattene til nye områder. Hvert område har tre gjemmesteder, og spillet velger et nytt hver gang. Trykk på **N** for å besøke Hov-Meklenborg barnehage bak Hovseterveien 64. Fører hintet deg til sklia, det røde huset eller huskene?
 
 ## La Dumbo følge lukten
 
@@ -26,7 +26,7 @@ Bruk **piltastene** eller **WASD** for å gå og hold **Shift** inne for å løp
 - Åpne **kartet** med **M** for å hoppe mellom kjente steder på Hovseter.
 - Trykk på **V** for å se området fra lufta. Trykk på **V** igjen for å komme ned på bakken.
 
-Spillet er på engelsk og kjører i nettlesere med WebGL 2. Funnene dine blir borte når du laster siden på nytt eller lukker den.
+Spillet er på engelsk og kjører i nettlesere med WebGL 2. Du beholder de samme hintene når du tar en pause eller bruker kartet. **Play again** starter en ny skattejakt. Laster du inn siden på nytt, nullstilles poengsummen. Hvis nettleseren tillater lokal lagring, husker spillet de siste gjemmestedene for å unngå gjentakelser.
 
 ## En tur forbi skolene
 
@@ -34,7 +34,7 @@ Trykk på **G** for å besøke den nye skoleparken på Hovseter skole. Finner du
 
 Gå over gangbrua ved Hovseter stasjon til Huseby skole (**J**). Stå på basketballbanen og se opp. Finner du klokka på den gule skolebygningen?
 
-I den andre enden av kartet kan du følge gangveiene gjennom Hovseterdalen til Voksen kirkegård (**K**). Følg stien og se etter en liten rødstrupe av tre ved en benk. Gå så østover til Voksen skole (**L**) og se om du finner veien rundt hele skolen og tilbake til inngangen.
+I den andre enden av kartet kan du følge gangveiene gjennom Hovseterdalen til Voksen kirkegård (**K**). Du kan finne skatten uten å gå av stien. Gå så østover til Voksen skole (**L**) og se om du finner veien rundt hele skolen og tilbake til inngangen.
 
 ## Bakken ned til Hovseterdalen
 

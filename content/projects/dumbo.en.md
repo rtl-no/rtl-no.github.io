@@ -13,9 +13,9 @@ hero_alt: "Dumbo, a fluffy orange Pomeranian, on a path between the flower beds 
 tags: ["Games", "Three.js", "Hovseter"]
 ---
 
-The game starts at Setra. Look for the white balconies and see if you can spot a tennis ball along the path. Walk up to it and Dumbo will pick it up. That leaves nine more treasures, including one at each of the three schools.
+Start at Setra and open **Finds** to see what Dumbo is looking for today. Follow the first clue, then walk up to the treasure so Dumbo can pick it up.
 
-Press **N** to visit Hov-Meklenborg barnehage behind Hovseterveien 64. Can Dumbo find the blue bucket in the sand by the dark timber building?
+Each new hunt sends all ten treasures to different areas. Each area has three hiding spots, and the spot changes too. Press **N** to visit Hov-Meklenborg barnehage behind Hovseterveien 64. Will the clue lead you to the slide, the red building or the swings?
 
 ## Follow Dumbo’s nose
 
@@ -26,7 +26,7 @@ Use the **arrow keys** or **WASD** to walk and hold **Shift** to run. Drag to lo
 - Open the **map** with **M** to jump between neighbourhood landmarks.
 - Press **V** for a bird’s-eye view. Press **V** again to get back down to Dumbo’s level.
 
-The game runs in a browser with WebGL 2. Your finds last until you reload or close the page.
+The game runs in a browser with WebGL 2. Pausing and travelling keep the same clues. **Play again** starts a fresh hunt. Reloading clears your progress. When browser storage is available, the game remembers the last hiding places to avoid repeats.
 
 ## A walk past the schools
 
@@ -34,7 +34,7 @@ Press **G** to visit the new park at Hovseter skole. Can you find the two table 
 
 Cross the footbridge at Hovseter station to reach Huseby skole (**J**). Look up from the basketball court to find the clock on the yellow school building.
 
-At the other end of the map, follow the paths through Hovseterdalen to Voksen kirkegård (**K**). Stay on the path and look for a little wooden robin near a bench. Then head east to Voksen skole (**L**) and see if you can walk all the way around the school and back to the entrance.
+At the other end of the map, follow the paths through Hovseterdalen to Voksen kirkegård (**K**). You can find the treasure without leaving the paths. Then head east to Voksen skole (**L**) and see if you can walk all the way around the school and back to the entrance.
 
 ## Getting the hill right
 
