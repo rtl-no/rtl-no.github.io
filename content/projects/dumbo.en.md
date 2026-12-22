@@ -1,0 +1,32 @@
+---
+title: "Dumbo’s Adventures"
+translationKey: project-dumbo
+layout: game
+years: "2026"
+status: Active
+weight: 60
+summary: "Take our Pomeranian Dumbo for a walk through Hovseter in Oslo and help him sniff out five hidden treasures."
+game_url: "/games/dumbo/"
+play_label: "Play Dumbo’s Adventures"
+hero_image: "images/dumbo.webp"
+hero_alt: "Dumbo, a fluffy orange Pomeranian, on a path between the flower beds at Setra in the game."
+tags: ["Games", "Three.js", "Hovseter"]
+---
+
+The game starts at Setra. Look for the white balconies and see if you can spot a tennis ball along the path. Walk up to it and Dumbo will pick it up. That leaves four more things to find, somewhere between the running track and the T-bane station.
+
+## Follow Dumbo’s nose
+
+Use the **arrow keys** or **WASD** to walk and hold **Shift** to run. Drag to look around. On a phone, move with the on-screen joystick and swipe to turn the camera.
+
+- Press **Space** or tap **Sniff** to reveal a scent trail. If it fades, sniff again.
+- Open the **map** with **M** to jump between neighbourhood landmarks.
+- Press **V** for a bird’s-eye view. Press **V** again to get back down to Dumbo’s level.
+
+The game runs in a browser with WebGL 2. Your finds last until you reload or close the page.
+
+## Getting the hill right
+
+One part of Hovseter I wanted to get right was the walk down into Hovseterdalen. Press **H** and follow the path straight ahead. The elevation profile shows Dumbo dropping about 26 metres on his way to the junction below.
+
+I built the neighbourhood in Three.js using building outlines and paths from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and terrain and surface heights from [Kartverket](https://hoydedata.no/), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I used aerial views and local photos to place the greenery and model details like Setra’s balconies. The buildings and trees are simplified, and Dumbo is a little larger than life.

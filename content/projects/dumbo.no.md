@@ -1,0 +1,32 @@
+---
+title: "Dumbo’s Adventures"
+translationKey: project-dumbo
+layout: game
+years: "2026"
+status: Aktiv
+weight: 60
+summary: "Bli med pomeranianen vår, Dumbo, på tur gjennom Hovseter i Oslo og hjelp ham å snuse opp fem skjulte skatter."
+game_url: "/games/dumbo/"
+play_label: "Spill Dumbo’s Adventures"
+hero_image: "images/dumbo.webp"
+hero_alt: "Dumbo, en liten oransje pomeranian, på gangveien mellom blomsterbedene på Setra i spillet."
+tags: ["Spill", "Three.js", "Hovseter"]
+---
+
+Turen starter på Setra. Se etter de hvite balkongene. Får du øye på en tennisball langs gangveien? Gå bort til ballen, så plukker Dumbo den opp. Da har du fire skatter igjen å finne et sted mellom løpebanen og T-banestasjonen.
+
+## La Dumbo følge lukten
+
+Bruk **piltastene** eller **WASD** for å gå og hold **Shift** inne for å løpe. Dra med musen for å se deg rundt. På mobilen styrer du Dumbo med styrespaken på skjermen og sveiper for å snu kameraet.
+
+- Trykk på **mellomromstasten** eller **Sniff** for å få frem et luktspor. Snus på nytt hvis sporet forsvinner.
+- Åpne **kartet** med **M** for å hoppe mellom kjente steder på Hovseter.
+- Trykk på **V** for å se området fra lufta. Trykk på **V** igjen for å komme ned på bakken.
+
+Spillet er på engelsk og kjører i nettlesere med WebGL 2. Funnene dine blir borte når du laster siden på nytt eller lukker den.
+
+## Bakken ned til Hovseterdalen
+
+Jeg ville at det skulle kjennes riktig å gå ned bakken til Hovseterdalen. Trykk på **H** og følg gangveien rett frem. Høydeprofilen viser at Dumbo går omtrent 26 høydemeter ned til stikrysset i dalen.
+
+Jeg bygde nabolaget i Three.js med bygningsomriss og gangveier fra [bidragsyterne til OpenStreetMap](https://www.openstreetmap.org/copyright). Jeg tilpasset terreng- og overflatedata fra [Kartverket](https://hoydedata.no/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Flybilder og lokale fotografier hjalp meg med å plassere grøntområdene og gjenskape detaljer som balkongene på Setra. Bygningene og trærne er forenklet, og Dumbo er litt større enn i virkeligheten.

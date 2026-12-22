@@ -211,6 +211,13 @@ button { color: inherit; }
 .project-brand { display: flex; justify-content: center; overflow: hidden; margin: 48px 0 0; padding: clamp(18px,4vw,38px); border: 1px solid #343434; border-radius: 16px; background: #202020; box-shadow: 0 24px 60px rgba(0,0,0,.16); }
 .project-brand img { display: block; width: 100%; max-width: 1100px; height: auto; }
 .project-article { padding-bottom: 96px; }
+.game-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 68px); }
+.game-hero img { width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow); }
+.game-hero .button { gap: 12px; }
+.game-hero .button span { font-size: .75em; }
+@media (max-width: 860px) {
+  .game-hero { grid-template-columns: 1fr; padding-block: 44px 24px; }
+}
 
 .trance-band, .trance-hero { position: relative; overflow: hidden; background: #0e141e; color: #e8e6e0; }
 .trance-band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 90% at 75% 0, rgba(94,196,214,.14), transparent 65%), radial-gradient(ellipse 45% 70% at 10% 100%, rgba(140,90,220,.12), transparent 65%); pointer-events: none; }
