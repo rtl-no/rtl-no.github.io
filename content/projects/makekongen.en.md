@@ -26,7 +26,7 @@ Drive the snow blower into the pile outside the cabin. Fill the progress bar to 
 
 ## Explore the cabins
 
-Open **Kart**, enter **359** and choose **Se hytta** to find Malin’s playhouse. You can also browse the 17 cabins modelled from FINN listings or follow three drone tours. The clock stops while you explore.
+Open **Kart** and choose **Se nissen på 359** to watch Santa shovel snow onto a giant yellow Easter chick. Select **Se verandaen** to see Malin’s playhouse. You can also browse the 17 cabins modelled from FINN listings or follow three drone tours. The clock stops while you explore.
 
 The game shares its terrain and cabin models with [Jul i Solberglia](/en/projects/solberglia/), where you can find the photos and drone footage used as references. The messages from cabin owners are fictional.
 
