@@ -26,7 +26,7 @@ Kjør fresen inn i snøhaugen foran hytta. Når måleren er full, får du 100 po
 
 ## Finn hytta di
 
-Åpne **Kart**, skriv inn **359** og velg **Se hytta** for å se Malins lekehus. Du kan også bla gjennom de 17 hyttene fra FINN eller følge de tre dronerundene. Klokka står stille mens du ser deg rundt.
+Åpne **Kart** og velg **Se nissen på 359**. Nissen er allerede i gang med spaden og en kjempestor gul påskekylling. Trykk **Se verandaen** for å se Malins lekehus. Du kan også bla gjennom de 17 hyttene fra FINN eller følge de tre dronerundene. Klokka står stille mens du ser deg rundt.
 
 Spillet bruker samme terreng og hyttemodeller som [Jul i Solberglia](/no/projects/solberglia/). Der finner du også bildene og droneopptakene som modellene bygger på. Meldingene fra hyttene er oppdiktet.
 
