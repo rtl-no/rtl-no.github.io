@@ -27,6 +27,12 @@ Trykk **M** for å åpne kartet. Skriv inn et hyttenummer eller velg et mål på
 
 Spillet krever WebGL 2 og lagrer fremdriften i nettleseren.
 
+## Se hyttene i 3D
+
+Åpne **Kart**, skriv inn for eksempel **464** og trykk **Se hytta**. Dra for å se den store vindusgavlen og terrassen fra flere vinkler. Pilene blar mellom hyttene. Velg **Til spillet** for å fortsette der du var.
+
+Fem hytter har egne modeller basert på utvendige bilder av [326](https://www.finn.no/realestate/leisuresale/ad.html?finnkode=478788613), [407](https://www.finn.no/realestate/leisuresale/ad.html?finnkode=481614713), [444](https://propr.no/prospekt/296873), [460](https://www.finn.no/realestate/leisuresale/ad.html?finnkode=467944891) og [464](https://www.finn.no/realestate/leisuresale/ad.html?finnkode=476703974). De øvrige er tolket ut fra bygningsomriss, tilgjengelige høydedata og lokal byggestil. [DronepilotOslos vinteropptak](https://www.youtube.com/watch?v=1G4_xdDyqFM) viser hvordan hyttene ligger i landskapet.
+
 Veiene og hytteplasseringene bygger på [Østby Utmarkslags oversiktskart](https://ostby-utmarkslag.no/filer/Org_kart_SolbRysk.pdf), [OpenStreetMap](https://www.openstreetmap.org/copyright) og kart- og høydedata fra [Kartverket](https://www.kartverket.no/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hyttene, vannløpene og porten er forenklet. Antallet leveringssteder er et anslag basert på kartlagte bygg.
 
 Bli med på skattejakt med [Dumbo og Millie på Hovseter](/games/dumbo/) eller [Kaos og Dumbo på Torshov](/games/kaos/).
