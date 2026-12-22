@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Active
 weight: 61
-summary: "Explore Torshov with Kaos and Dumbo. Hop on the blue tram and sniff out ten hidden treasures."
+summary: "Explore Torshov with Kaos and Dumbo. Hop on the blue tram and sniff out 14 hidden treasures."
 game_url: "/games/kaos/"
 play_label: "Play Kaos’s Adventures"
 hero_image: "images/kaos.jpg"
@@ -19,13 +19,15 @@ Open **Finds** to pick a clue. Choose **Sniff** beside an item to follow the gol
 
 ## Ride the tram
 
+Two treasures are hiding by the shops at **Sandaker senter** and two more among the trees at **Biermanns gate**. The map and tram menu show how many are left at each stop. Look out for the toy tram, berry cone, power star and crayons anywhere along your walk.
+
 Press **T** or choose **Torshov tram stop** on the map. Tap **Ride tram** or press **R** and pick a direction. Both dogs board together and get off at the next stop. You keep your treasures and can ride back whenever you like.
 
 On the way to **Sandaker senter**, look for the curved row of columns at Soria Moria. Heading to **Biermanns gate**, watch for red apartment buildings with white window trim. Press **V** or tap **Outside view** to see the tram from above.
 
 ## A walk through Torshov
 
-Visit the bronze bull at Hegermanns plass, go through the passage on Mastrups gate and climb the paths to the pavilion in Torshovparken. Each round moves all ten treasures to new areas, with three possible hiding places at each stop.
+Visit the bronze bull at Hegermanns plass, go through the passage on Mastrups gate and climb the paths to the pavilion in Torshovparken. Each round shuffles the 14 treasures among 42 possible hiding places.
 
 - Walk with **WASD** or the **arrow keys**. Hold **Shift** to run.
 - Drag to look around. On a phone, use the joystick to move and swipe to look around.
