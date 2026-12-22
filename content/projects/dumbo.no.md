@@ -27,6 +27,8 @@ Spillet er på engelsk og kjører i nettlesere med WebGL 2. Funnene dine blir bo
 
 ## En tur forbi skolene
 
+Trykk på **G** for å besøke den nye skoleparken på Hovseter skole. Finner du de to bordtennisbordene og den sølvfargede portalen? Følg trappene ned til skolen, gå rundt bygningen og fortsett under gangbrua til Hovsetertorget.
+
 Gå over gangbrua ved Hovseter stasjon til Huseby skole (**J**). Stå på basketballbanen og se opp. Finner du klokka på den gule skolebygningen?
 
 I den andre enden av kartet kan du følge gangveiene gjennom Hovseterdalen til Voksen kirkegård (**K**). Gå østover til Voksen skole (**L**) og se om du finner veien rundt hele skolen og tilbake til inngangen.
