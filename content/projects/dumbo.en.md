@@ -25,6 +25,12 @@ Use the **arrow keys** or **WASD** to walk and hold **Shift** to run. Drag to lo
 
 The game runs in a browser with WebGL 2. Your finds last until you reload or close the page.
 
+## A walk past the schools
+
+Cross the footbridge at Hovseter station to reach Huseby skole (**J**). Look up from the basketball court to find the clock on the yellow school building.
+
+At the other end of the map, follow the paths through Hovseterdalen to Voksen kirkegård (**K**). Head east to Voksen skole (**L**) and see if you can walk all the way around the school and back to the entrance.
+
 ## Getting the hill right
 
 One part of Hovseter I wanted to get right was the walk down into Hovseterdalen. Press **H** and follow the path straight ahead. The elevation profile shows Dumbo dropping about 26 metres on his way to the junction below.
