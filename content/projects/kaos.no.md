@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Aktiv
 weight: 61
-summary: "Ta med Kaos og Dumbo på tur på Torshov i Oslo. Se de blå trikkene kjøre forbi og snus opp ti skatter."
+summary: "Bli med Kaos og Dumbo på tur på Torshov. Hopp på den blå trikken og snus opp ti skjulte skatter."
 game_url: "/games/kaos/"
 play_label: "Spill Kaos’s Adventures"
 hero_image: "images/kaos.jpg"
@@ -17,9 +17,13 @@ Turen begynner i krysset mellom Omsens gate og Hegermanns gate. Se etter det run
 
 Åpne **Finds** og velg et hint. Trykk på **Sniff** ved skatten du vil finne, og følg de gylne potesporene. Gå bort til skatten for å plukke den opp. Klarer du å finne superheltkappen, malerpaletten og kokkelua på samme tur?
 
-## På tur på Torshov
+## Ta trikken
 
-Trykk på **T** eller velg **Torshov tram stop** på kartet. Se den blå trikken mot Kjelsås svinge inn på holdeplassen i Vogts gate. På den andre siden av sporet ligger kafeen med den grønne markisen og bakeriet med blå og hvite striper. Trikkene følger spillets egen rutetabell.
+Trykk på **T** eller velg **Torshov tram stop** på kartet. Trykk på **Ride tram** eller **R** og velg retning. Begge hundene går på sammen og hopper av på neste holdeplass. Du beholder skattene og kan ta trikken tilbake når du vil.
+
+På vei mot **Sandaker senter** kan du se etter søylene som står i en bue foran Soria Moria. På vei mot **Biermanns gate** passerer du røde bygårder med hvite vinduskarmer. Trykk på **V** eller **Outside view** for å se trikken ovenfra.
+
+## På tur på Torshov
 
 Se etter bronseoksen på Hegermanns plass, gå gjennom portrommet i Mastrups gate og følg stiene opp til paviljongen i Torshovparken. I hver runde flytter alle ti skattene til nye områder. Hvert sted har tre mulige gjemmesteder.
 

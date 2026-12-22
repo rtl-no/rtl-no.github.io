@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Active
 weight: 61
-summary: "Lead Kaos through Torshov with Dumbo at his side. Watch the blue trams roll by and sniff out ten treasures."
+summary: "Explore Torshov with Kaos and Dumbo. Hop on the blue tram and sniff out ten hidden treasures."
 game_url: "/games/kaos/"
 play_label: "Play Kaos’s Adventures"
 hero_image: "images/kaos.jpg"
@@ -17,9 +17,13 @@ Start at the crossing of Omsens gate and Hegermanns gate. Look up for the curved
 
 Open **Finds** to pick a clue. Choose **Sniff** beside an item to follow the golden paw prints, then walk up to it to collect it. Can you find the lightning cape, the paint palette and the chef’s hat in one walk?
 
-## A walk through Torshov
+## Ride the tram
 
-Press **T** or choose **Torshov tram stop** on the map. Watch the blue tram to Kjelsås pull in on Vogts gate. Across the tracks, look for the café with the green awning and the bakery with blue and white stripes. The trams run on a game timetable.
+Press **T** or choose **Torshov tram stop** on the map. Tap **Ride tram** or press **R** and pick a direction. Both dogs board together and get off at the next stop. You keep your treasures and can ride back whenever you like.
+
+On the way to **Sandaker senter**, look for the curved row of columns at Soria Moria. Heading to **Biermanns gate**, watch for red apartment buildings with white window trim. Press **V** or tap **Outside view** to see the tram from above.
+
+## A walk through Torshov
 
 Visit the bronze bull at Hegermanns plass, go through the passage on Mastrups gate and climb the paths to the pavilion in Torshovparken. Each round moves all ten treasures to new areas, with three possible hiding places at each stop.
 
