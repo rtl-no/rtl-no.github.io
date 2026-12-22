@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Aktiv
 weight: 60
-summary: "Bli med pomeranianen vår, Dumbo, på tur gjennom Hovseter i Oslo og hjelp ham å snuse opp fem skjulte skatter."
+summary: "Bli med pomeranianen vår, Dumbo, på tur gjennom Hovseter i Oslo og hjelp ham å snuse opp åtte skjulte skatter."
 game_url: "/games/dumbo/"
 play_label: "Spill Dumbo’s Adventures"
 hero_image: "images/dumbo.webp"
@@ -13,13 +13,16 @@ hero_alt: "Dumbo, en liten oransje pomeranian, på gangveien mellom blomsterbede
 tags: ["Spill", "Three.js", "Hovseter"]
 ---
 
-Turen starter på Setra. Se etter de hvite balkongene. Får du øye på en tennisball langs gangveien? Gå bort til ballen, så plukker Dumbo den opp. Da har du fire skatter igjen å finne et sted mellom løpebanen og T-banestasjonen.
+Turen starter på Setra. Se etter de hvite balkongene. Får du øye på en tennisball langs gangveien? Gå bort til ballen, så plukker Dumbo den opp. Da har du sju skatter igjen å finne. Én er gjemt ved hver av de tre skolene.
+
+Trykk på **N** for en liten avstikker til Hov-Meklenborg barnehage bak Hovseterveien 64. Se etter det mørke trehuset og følg stien opp til det røde huset.
 
 ## La Dumbo følge lukten
 
 Bruk **piltastene** eller **WASD** for å gå og hold **Shift** inne for å løpe. Dra med musen for å se deg rundt. På mobilen styrer du Dumbo med styrespaken på skjermen og sveiper for å snu kameraet.
 
 - Trykk på **mellomromstasten** eller **Sniff** for å få frem et luktspor. Snus på nytt hvis sporet forsvinner.
+- Åpne **Finds** for å få hint. Trykk på **Sniff** ved en skatt du mangler for å følge sporet dit.
 - Åpne **kartet** med **M** for å hoppe mellom kjente steder på Hovseter.
 - Trykk på **V** for å se området fra lufta. Trykk på **V** igjen for å komme ned på bakken.
 

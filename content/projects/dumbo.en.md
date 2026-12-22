@@ -5,7 +5,7 @@ layout: game
 years: "2026"
 status: Active
 weight: 60
-summary: "Take our Pomeranian Dumbo for a walk through Hovseter in Oslo and help him sniff out five hidden treasures."
+summary: "Take our Pomeranian Dumbo for a walk through Hovseter in Oslo and help him sniff out eight hidden treasures."
 game_url: "/games/dumbo/"
 play_label: "Play Dumbo’s Adventures"
 hero_image: "images/dumbo.webp"
@@ -13,13 +13,16 @@ hero_alt: "Dumbo, a fluffy orange Pomeranian, on a path between the flower beds 
 tags: ["Games", "Three.js", "Hovseter"]
 ---
 
-The game starts at Setra. Look for the white balconies and see if you can spot a tennis ball along the path. Walk up to it and Dumbo will pick it up. That leaves four more things to find, somewhere between the running track and the T-bane station.
+The game starts at Setra. Look for the white balconies and see if you can spot a tennis ball along the path. Walk up to it and Dumbo will pick it up. That leaves seven more treasures, including one at each of the three schools.
+
+For a short detour, press **N** to visit Hov-Meklenborg barnehage behind Hovseterveien 64. Look for the dark timber building and follow the path uphill to the red one.
 
 ## Follow Dumbo’s nose
 
 Use the **arrow keys** or **WASD** to walk and hold **Shift** to run. Drag to look around. On a phone, move with the on-screen joystick and swipe to turn the camera.
 
 - Press **Space** or tap **Sniff** to reveal a scent trail. If it fades, sniff again.
+- Open **Finds** for clues. Choose **Sniff** beside a missing item to follow its trail.
 - Open the **map** with **M** to jump between neighbourhood landmarks.
 - Press **V** for a bird’s-eye view. Press **V** again to get back down to Dumbo’s level.
 
