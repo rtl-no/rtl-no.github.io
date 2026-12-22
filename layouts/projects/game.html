@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <article>
+    <header class="project-hero game-hero shell">
+      <div>
+        <p class="kicker">{{ .Params.years }} · {{ .Params.status }}</p>
+        <h1>{{ .Title }}</h1>
+        <p class="lede">{{ .Params.summary }}</p>
+        <div class="button-row">
+          <a class="button button-primary" href="{{ .Params.game_url }}">{{ .Params.play_label }} <span aria-hidden="true">▶</span></a>
+        </div>
+      </div>
+      {{ $hero := resources.Get .Params.hero_image | fingerprint }}
+      <img src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}" alt="{{ .Params.hero_alt }}" fetchpriority="high">
+    </header>
+    <div class="project-article shell narrow-shell prose">{{ .Content }}</div>
+  </article>
+{{ end }}
