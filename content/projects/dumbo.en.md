@@ -27,6 +27,8 @@ The game runs in a browser with WebGL 2. Your finds last until you reload or clo
 
 ## A walk past the schools
 
+Press **G** to visit the new park at Hovseter skole. Can you find the two table tennis tables and the silver arch? Follow the steps down to the school, walk around the building and head under the enclosed bridge to Hovsetertorget.
+
 Cross the footbridge at Hovseter station to reach Huseby skole (**J**). Look up from the basketball court to find the clock on the yellow school building.
 
 At the other end of the map, follow the paths through Hovseterdalen to Voksen kirkegård (**K**). Head east to Voksen skole (**L**) and see if you can walk all the way around the school and back to the entrance.
