@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{background:#06293a;color:#fff8e9;font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:960px;margin:auto;padding:14px}
+header,.title,.actions,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{margin-bottom:16px}
+header b,strong{color:#ffda8f}
+header b{text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+a{color:inherit}
+h1{font:700 clamp(22px,4vw,34px) Georgia,serif;margin:14px 0}
+.title strong{font-size:21px}
+button,.actions a{border:0;cursor:pointer;border-radius:9px;background:#16485a;color:inherit;font:600 16px system-ui;flex:1;min-height:46px;padding:6px 2px;text-align:center}
+nav button span{display:block;font-size:12px;font-weight:400}
+button[aria-pressed=true]{background:#ffda8f;color:#112e3a}
+#map{height:clamp(330px,56svh,620px);border-radius:14px;background:#e1ebdf;isolation:isolate}
+.actions{margin-top:10px;flex-wrap:wrap}
+.actions>*{font-size:14px!important;min-width:116px}
+.actions a{display:grid;place-items:center;text-decoration:none;background:#fff5df;color:#103649}
+#notice{color:#ffda8f}
+#point,small{font-size:13px;color:#c2dce3}
+.pin,.near{display:grid;place-items:center;color:white;background:#ac1424;border:2px solid white;border-radius:10px;box-shadow:0 2px 6px #0005;font:bold 19px system-ui}
+.pin:after{content:"";position:absolute;top:100%;border:8px solid transparent;border-top-color:#ac1424}
+.pin.west:after{top:7px;left:100%;border-color:transparent transparent transparent #ac1424}
+.near{background:#143948e8;font-size:12px;border:1px solid white;border-radius:5px}
+.leaflet-control-attribution{font-size:10px}

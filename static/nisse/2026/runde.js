@@ -26,6 +26,7 @@ function showRoute() {
     const row = document.createElement('button');
     row.innerHTML = '<i>' + (i+1) + '</i> Hytte ' + number + '<strong>' + time + '</strong>';
     pin.onclick = row.onclick = () => {
+      document.querySelector('#details').href = 'kart/#' + number;
       section.querySelectorAll('button').forEach(el =>
         el.setAttribute('aria-pressed', String(el === pin || el === row)));
     };
@@ -37,4 +38,4 @@ function showRoute() {
   section.hidden = false;
 }
 
-showRoute();
+if (document.querySelector('#times')) showRoute();

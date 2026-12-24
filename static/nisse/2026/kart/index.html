@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Detaljert hyttekart · Julaften 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="kart.css">
+<main>
+<header><a href="../">‹ Nisserunden</a><b>Julaften 2026</b></header>
+<nav aria-label="Velg hytte"></nav>
+<div class="title"><h1></h1><strong></strong></div>
+<div id="map" aria-label="Detaljkart med rød markering av valgt adresse"></div>
+<div class="actions">
+<button id="center">Vis hytta</button>
+<button id="gps">Min posisjon</button>
+<a id="go" rel="noreferrer" target="_blank">Veibeskrivelse ↗</a>
+</div>
+<p id="notice" role="status"></p>
+<p id="info"></p>
+<p id="point"></p>
+<small>Kart og adresser © <a href="https://www.kartverket.no/api-og-data/vilkar-for-bruk">Kartverket</a>, Geovekst og kommunene · <a href="https://ostby-utmarkslag.no/filer/Org_kart_SolbRysk.pdf">Feltkart (PDF)</a></small>
+</main>
+<script src="../runde.js?v=4"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="kart.js"></script>
+</html>
