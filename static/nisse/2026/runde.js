@@ -1,23 +1,22 @@
-// The invitation fragment stays in the browser. Each visit has four
-// three-character base36 fields: cabin, minutes since midnight, map x and y.
+// Hytte, besøksstart og posisjon i kartets koordinatsystem.
+const stops = [
+  [384, '17.30', 495, 218],
+  [391, '17.40', 513, 237],
+  [516, '18.00', 331, 395],
+  [372, '18.20', 477, 391],
+  [188, '18.45', 744, 309]
+];
+
+// Fjern koden fra gamle invitasjoner når lenken åpnes.
+if (/^#[a-z0-9]{60}$/.test(location.hash)) {
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
 function showRoute() {
-  const code = location.hash.slice(1);
   const section = document.querySelector('section');
-  const missing = document.querySelector('#missing');
   const map = document.querySelector('.map');
   const times = document.querySelector('#times');
-  map.querySelectorAll('button').forEach(el => el.remove());
-  times.replaceChildren();
-  missing.hidden = false;
-  section.hidden = true;
-  if (!/^[a-z0-9]{60}$/.test(code)) return;
-  const stops = code.match(/.{12}/g).map(row =>
-    row.match(/.../g).map(value => parseInt(value, 36)));
-  if (stops.some(([n,m,x,y]) => !n || n > 999 || m >= 1440 ||
-    x < 280 || x > 770 || y < 110 || y > 420)) return;
-  const two = value => String(value).padStart(2, '0');
-  stops.forEach(([number,minutes,x,y],i) => {
-    const time = two(Math.floor(minutes / 60)) + '.' + two(minutes % 60);
+  stops.forEach(([number,time,x,y],i) => {
     const pin = document.createElement('button');
     pin.style.left = (x - 225) / 6 + '%';
     pin.style.top = (y - 42) / 4.12 + '%';
@@ -33,8 +32,8 @@ function showRoute() {
     times.append(row);
     if (!i) pin.click();
   });
-  missing.hidden = true;
+
   section.hidden = false;
 }
-window.addEventListener('hashchange', showRoute);
+
 showRoute();
