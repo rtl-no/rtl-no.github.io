@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {buildCentre, customBuildings} from './sentrum.js';
 import {bridgePoints, length as shipLength, beam as shipBeam} from './kart.js';
 
 const pi = Math.PI;
@@ -180,6 +181,12 @@ function terrain(scene,data,cols,rows,step) {
     if (!near && Math.abs(x)<3200 && Math.abs(z)<2000) y=-15;
     else if(h<.25) y=-1;
     else if(!near) y=h*1.45;
+    // The 20 m DTM interpolates a shelf over the water in front of the quays.
+    // Use the vector waterfront instead at the edge of the town centre.
+    if(near && z>=-180 && z<=440 && x>-1660 && x<-1300) {
+      if(x>=-1570+.31*z) y=-2;
+      else if(x>=-1590+.29*z) y=Math.min(y,3.02);
+    }
     pos.setY(i,y);
     const color=new T.Color(h>530+Math.sin(x/150)*48?0xf3fbff:h>310?0x718496:h>150?0x547863:h>30?0x5d934a:0x89b552);
     if(near && x>-255 && x<325 && z<-295 && z>-606) color.set(0x939da4);
@@ -194,6 +201,7 @@ function town(m,map,heights,scene) {
   const getY=(x,z)=>Math.max(1.6, (heights[(100+Math.round(z/20))*321+160+Math.round(x/20)]||0)/10);
   const palette=[0xe45940,0xfff6dd,0xf7eee1,0xfcc657,0xfaf1d7,0x82acc3,0xac362b];
   for(const [id,type,p] of map.buildings) {
+    if(customBuildings.has(id)) continue;
     const [x0,z0]=p[0];
     if(Math.abs(x0)>3150 || Math.abs(z0)>1850) continue;
     if(id===984604720 || id===984606458) {
@@ -218,22 +226,29 @@ function town(m,map,heights,scene) {
     const midU=Math.min(...u)+w/2,midV=Math.min(...v)+d/2;
     const x=midU*c+midV*s,z=midV*c-midU*s;
     const y=getY(x,z),h=type==='garage'?3:5+id%4;
-    if (id===979358194) {
-      // Glass enclosure around MS Finnmarken, on the museum footprint.
-      m.box(0x4186a0,x,13,z,99,25,26,a);
-      for(let i=-48;i<=48;i+=6) m.box(white,x+c*i,14,z-s*i,.42,23,26.5,a);
-      m.box(0xd4e5ea,x,26,z,101,2,28,a);
-      const side=s>0?1:-1;
-      sign(scene,'HURTIGRUTEMUSEET',x+side*s*13.6,17,z+side*c*13.6,48,7,a+(side<0?pi:0),'#fff','#16536a');
-    } else if(w*d>520 || type==='industrial') {
+    const downtown=x>-1730&&x<-1375&&z>-100&&z<500;
+    if(w*d>520 || type==='industrial' || (downtown && type==='retail')) {
       const top=y+Math.min(19,7+w/12);
       m.slab(p,id===158797130?0xbdcdda:palette[id%7],Math.max(0,y-6),top);
       m.slab(p,0x647988,top,top+.6);
       for(let i=1;i<p.length;i++) {
         const [u,v]=p[i-1],[j,k]=p[i], n=Math.floor(Math.hypot(j-u,k-v)/5);
-        for(let b=0;b<n;b++) {
-          const f=(b+.5)/n;
-          m.box(0x396280,u+(j-u)*f,top-3,v+(k-v)*f,2.6,1.85,.34,Math.atan2(v-k,j-u));
+        for(let bay=0;bay<n;bay++) {
+          const f=(bay+.5)/n;
+          const a=u+(j-u)*f,b=v+(k-v)*f,angle=Math.atan2(v-k,j-u);
+          m.box(0x396280,a,top-3,b,2.6,1.85,.34,angle);
+          if(downtown) {
+            m.box(white,a,top-4,b,2.87,.17,.48,angle);
+            m.box(white,a,top-3,b,.09,2,.42,angle);
+            if(type==='apartments') {
+              m.box(0xa8acac,a,top-4.21,b,3.84,.24,2.8,angle);
+              m.box(0x7393a6,a,top-3.64,b,3.81,.88,2.73,angle);
+              m.box(0x344658,a,top-3.16,b,3.85,.09,2.82,angle);
+            }
+            m.box(0x193e56,a,y+1.68,b,4.56,2.91,.31,angle);
+            m.box(0xe2c89a,a,y+3.42,b,4.8,.21,1.35,angle);
+            m.box(white,a,y+1.64,b,.1,3,.36,angle);
+          }
         }
       }
     } else {
@@ -247,7 +262,16 @@ function town(m,map,heights,scene) {
   for(const road of map.roads) for(let i=1;i<road.length;i++) {
     const [x,z]=road[i-1],[u,v]=road[i];
     if(Math.abs(x)>3150||Math.abs(z)>1600) continue;
-    m.beam(0x757f7c,[x,getY(x,z)+.1,z],[u,getY(u,v)+.1,v],5,.3);
+    if(x>-1565&&x<-1450&&z>100&&z<340) {
+      const a=Math.max(3.2,getY(x,z)+.1),b=Math.max(3.2,getY(u,v)+.1);
+      m.beam(0xb4b4aa,[x,a-.11,z],[u,b-.11,v],10,.32);
+      m.beam(0x616970,[x,a,z],[u,b,v],7,.3);
+      const n=Math.round(Math.hypot(u-x,v-z)/6);
+      for(let j=0;j<n;j++) {
+        const t=(j+.5)/n;
+        m.box(0xf4d476,x+(u-x)*t,a+(b-a)*t+.17,z+(v-z)*t,.13,.03,2.8,Math.atan2(u-x,v-z));
+      }
+    } else m.beam(0x757f7c,[x,getY(x,z)+.1,z],[u,getY(u,v)+.1,v],5,.3);
   }
   for(const pier of map.piers) for(let i=1;i<pier.length;i++) {
     m.beam(0xa38a6a,[pier[i-1][0],.5,pier[i-1][1]],[pier[i][0],.5,pier[i][1]],3,1);
@@ -279,6 +303,7 @@ export function buildWorld(scene,map,land,mountains) {
     }
   }
   town(m,map,land,scene);
+  buildCentre(scene,Model,map);
   factory(m,scene);
   scene.add(m.mesh());
 }
