@@ -25,7 +25,9 @@ Gi gass igjen og fortsett forbi Hurtigrutemuseet, under Børøybrua og gjennom B
 
 ## Fra kart til spill
 
-Velg **Kart** og deretter **Tømmervika** for å se sjøfronten vest for sentrum. Bla med pilene til Stokmarknes eller se brønnbåtene **Harald Martin** og **Bjørg Pauline** på nært hold. Klokka står stille mens du ser deg rundt.
+Åpne **Kart** og velg **Quality Hotel Richard With** for å se hotellterrassen og promenaden fra sjøen. Velg **Hurtigrutemuseet** og zoom inn med **+** eller musehjulet for å se MS Finnmarken bak glasset. Dra i bildet for å se deg rundt. Klokka står stille mens du utforsker.
+
+Bla med pilene til **Tømmervika** vest for sentrum eller se brønnbåtene **Harald Martin** og **Bjørg Pauline** på nært hold.
 
 Begge brønnbåtene er modellert etter [Nordlaks’ oppgitte mål](https://nordlaks.no/vare-selskapsadresser/) og [bilder fra Skipsrevyen](https://batomtaler.skipsrevyen.no/ms-bjorg-pauline/ms-bjorg-pauline/1094327). I spillet ligger den ene ved merdene og den andre ved fabrikken. Dette er fiktive plasseringer.
 

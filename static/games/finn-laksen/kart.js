@@ -4,7 +4,7 @@ export const route=[
   [365,-423,'Nordlaks','Se etter et hopp ved Harald Martin.'],
   [175,-575,'Fabrikkkaia','Rund merdene og se etter Bjørg Pauline ved kaia.'],
   [-671,-542,'Langøysundet','Hold utkikk langs nordsida av Børøya.'],
-  [-1440,-60,'Hurtigrutemuseet','Se etter laksen utenfor glassbygget.'],
+  [-1416,81,'Hurtigrutemuseet','Se etter laksen foran MS Finnmarken i glasshallen.'],
   [-1310,350,'Børøybrua','Se under brua mellom Børøya og byen.'],
   [-551,695,'Børøysundet','Fortsett østover forbi småbåthavna.'],
   [775,470,'Sørøst på Børøya','Se etter ringer i vannet ved odden.'],
@@ -17,6 +17,9 @@ export const wellboats=[
   {name:'Bjørg Pauline',x:233,z:-508,yaw:Math.PI-.067}
 ];
 export const length=84, beam=19;
+// Floats and gangways along Havnegata, in the same east/south grid as the coastline.
+export const sauna=[[-1449,211],[-1439,211],[-1439,223],[-1449,223],[-1449,211]];
+export const gangway=[[-1464,232],[-1447,218]];
 
 function path(g,poly) {
   g.beginPath();
@@ -46,6 +49,9 @@ export function chart(map,pens) {
     path(g,poly); g.fill(); g.stroke();
   }
   for(const p of map.piers) { path(g,p); g.stroke() }
+  path(g,sauna);g.fill();g.stroke();
+  path(g,gangway);g.stroke();
+  path(g,[[-1496,122],[-1474,138],[-1484,166]]);g.fill();g.stroke();
   for(const [name,p] of map.bridges) {
     bridgePoints(name,p).forEach(([x,z],i)=>{
       if(i%2===0) {g.beginPath();g.arc(x,z,6,0,Math.PI*2);g.fill()}
@@ -124,6 +130,9 @@ export function chart(map,pens) {
     for(const [,,p] of map.buildings) {path(ctx,p);ctx.fill()}
     ctx.strokeStyle='white';ctx.lineWidth=10;
     for(const [,p] of map.bridges) {path(ctx,p);ctx.stroke()}
+    ctx.fillStyle='#ddd6bd';
+    path(ctx,sauna);ctx.fill();
+    path(ctx,gangway);ctx.stroke();
     ctx.fillStyle='#274260';ctx.strokeStyle='#b1c8ce';ctx.lineWidth=4;
     barriers.forEach((p,i)=>{
       ctx.fillStyle=i?'#cb3035':'#274260';

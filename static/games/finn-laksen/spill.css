@@ -116,7 +116,10 @@ details p{font-size:14px;text-align:left}
 #views{margin-top:10px}
 #views button{margin:0;padding:8px 12px;background:#185579;font-size:16px}
 #tour{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:5vh 10px max(6vh,32px)}
-#tour button{pointer-events:auto}
+#tour button{pointer-events:auto;min-height:44px;min-width:44px;padding:7px 11px}
+#zoomIn,#zoomOut{font-size:23px}
+body:has(#tour:not([hidden])) #world{cursor:grab}
+body:has(#tour:not([hidden])) #world:active{cursor:grabbing}
 #viewTitle{margin:4px 0 0;font-size:clamp(21px,4vh,32px);font-weight:400}
 #backMap{color:var(--ink);background:var(--gold)}
 @media(max-height:500px){#tour .tag{display:none}#tour .panel{padding:4px 14px 9px}}

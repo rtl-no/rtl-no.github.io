@@ -25,7 +25,9 @@ Press the throttle again to continue past the Hurtigruten Museum, under Børøyb
 
 ## Mapping Børøya
 
-Choose **Kart**, then **Tømmervika** to see the waterfront west of town. Use the arrows to visit Stokmarknes and take a closer look at the wellboats **Harald Martin** and **Bjørg Pauline**. The clock stops while you explore.
+Open **Kart** and choose **Quality Hotel Richard With** for a view of the waterfront and the hotel terrace. Select **Hurtigrutemuseet** and zoom in with **+** or the mouse wheel to see MS Finnmarken behind the glass. Drag to look around. The clock stops while you explore.
+
+Use the arrows to visit **Tømmervika** west of town or take a closer look at the wellboats **Harald Martin** and **Bjørg Pauline**.
 
 Both vessels are based on [dimensions from Nordlaks](https://nordlaks.no/vare-selskapsadresser/) and [photos from Skipsrevyen](https://batomtaler.skipsrevyen.no/ms-bjorg-pauline/ms-bjorg-pauline/1094327). Their berths in the game are fictional.
 

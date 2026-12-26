@@ -5,6 +5,7 @@ import {chart, route, wellboats} from './kart.js';
 
 const $=id=>document.getElementById(id);
 const pi=Math.PI, clamp=T.MathUtils.clamp;
+const up=new T.Vector3(0,1,0);
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const format=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
 const origin={x:451,z:-403,yaw:1.34};
@@ -45,12 +46,20 @@ async function game() {
   let shooting=false,jumpStart=0,jumpHeight=0,retryAt=0;
   // Scenic views leave the boat, round clock and jump timing untouched.
   const views=[
-    ['Harald Martin',[438,15,-384],[395,10,-453]],
-    ['Bjørg Pauline',[183,14,-580],[228,10,-508]],
-    ['Stokmarknes',[-1555,62,-220],[-1670,8,146]],
-    ['Tømmervika',[-2512,8,92],[-2525,6,159]]
+    // Title, camera, focal point, maximum zoom at rest, portrait framing.
+    ['Harald Martin',[438,15,-384],[395,10,-453],1.28,1],
+    ['Bjørg Pauline',[183,14,-580],[228,10,-508],1.28,1],
+    ['Stokmarknes',[-1342,48,243],[-1529,10,100],1.6,.96],
+    ['Quality Hotel Richard With',[-1445,16,233],[-1495,15,151],1.38,1.4],
+    ['Hurtigrutemuseet',[-1418,12,67],[-1529,13,64],1.46,.92],
+    ['Tømmervika',[-2512,8,92],[-2525,6,159],1.6,1.95]
   ];
-  let view=0,viewTime=0;
+  let view=0,viewTime=0,viewZoom=1,pan=0,tilt=0;
+  function zoomTour(factor) {
+    viewZoom=clamp(viewZoom*factor,1,3);
+    $('zoomOut').disabled=viewZoom<=1;
+    $('zoomIn').disabled=viewZoom>=3;
+  }
   const player={...origin}, keys=new Set();
   function notice(text,duration=2.3) {
     $('note').textContent=text;
@@ -105,7 +114,8 @@ async function game() {
   }
   function showView(i) {
     view=(i+views.length)%views.length;
-    state='tour';viewTime=0;
+    state='tour';viewTime=pan=tilt=0;drag=null;
+    viewZoom=1;zoomTour(1);
     $('dialog').close();$('hud').hidden=true;$('tour').hidden=false;
     $('viewTitle').textContent=views[view][0];
   }
@@ -117,6 +127,13 @@ async function game() {
   $('prevView').onclick=()=>showView(view-1);
   $('nextView').onclick=()=>showView(view+1);
   $('backMap').onclick=()=>modal('map');
+  $('zoomIn').onclick=()=>zoomTour(1.4);
+  $('zoomOut').onclick=()=>zoomTour(1/1.4);
+  $('world').onwheel=e=>{
+    if(state!=='tour')return;
+    e.preventDefault();
+    zoomTour(Math.exp(-e.deltaY*.0015));
+  };
   function resume() {
     if(level===route.length) {
       if(state==='map') modal('won'); else start();
@@ -206,12 +223,18 @@ async function game() {
     el.onlostpointercapture=()=>{el.classList.remove('pressed');keys.delete(el.dataset.key)};
   });
   $('world').onpointerdown=e=>{
-    if(state!=='play'||shooting) return;
+    if(state!=='tour' && (state!=='play'||shooting))return;
     $('world').setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,look,lift};
+    drag={x:e.clientX,y:e.clientY,look,lift,pan,tilt};
   };
   $('world').onpointermove=e=>{
     if(!drag)return;
+    if(state==='tour') {
+      const scale=2*Math.tan(camera.fov*pi/360)/(innerHeight*camera.zoom);
+      pan=clamp(drag.pan+(e.clientX-drag.x)*scale,-.84,.84);
+      tilt=clamp(drag.tilt+(e.clientY-drag.y)*scale,-.41,.41);
+      return;
+    }
     look=drag.look+(drag.x-e.clientX)*.007;
     lift=clamp(drag.lift+(e.clientY-drag.y)*.09,-4,29);
   };
@@ -257,7 +280,8 @@ async function game() {
   function update(dt) {
     const intro=state==='intro';
     const [x,z]=route[Math.min(level,route.length-1)];
-    const facing=Math.atan2(player.x-x,player.z-z);
+    // Frame the glass hall behind the salmon regardless of the approach to the quay.
+    const facing=shooting && level===3 ? 1.47 : Math.atan2(player.x-x,player.z-z);
     const jump=shooting?(t-jumpStart)/(2.7-level*.08):t/2;
     const phase=jump%1,dir=Math.floor(jump)%2?-1:1;
     const progress=clamp((phase-.12)/.76,0,1);
@@ -305,13 +329,13 @@ async function game() {
     rings.forEach(r=>r.visible=!touring);
     if(touring) {
       viewTime+=dt;
-      const [,from,to]=views[view];
+      const [,from,to,limit,framing]=views[view];
       vessel.visible=false;
       camera.position.set(...from);
-      camera.position.x+=Math.sin(viewTime*.17)*4;
       camera.lookAt(...to);
-      const maxZoom=view<2?1.28:1.6;
-      camera.zoom=Math.min(maxZoom,camera.aspect*(camera.aspect<1?1.15:.87)*(view===3?1.95:1));
+      camera.rotateOnWorldAxis(up,pan);
+      camera.rotateX(tilt);
+      camera.zoom=viewZoom*Math.min(limit,camera.aspect*(camera.aspect<1?1.15:.87)*framing);
       camera.updateProjectionMatrix();
       render(t+viewTime);
     } else if(state==='play'||state==='intro') {
