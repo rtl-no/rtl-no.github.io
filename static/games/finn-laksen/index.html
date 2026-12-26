@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102f45">
+  <title>Finn laksen · Børøya i 3D</title>
+  <link rel="icon" href="laks.svg">
+  <link rel="stylesheet" href="spill.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Kjør båten rundt Børøya"></canvas>
+  <main id="menu">
+    <div class="title">
+      <div class="tag">Børøya &nbsp; • &nbsp; Stokmarknes</div>
+      <h1>Finn <span>laksen</span></h1>
+    </div>
+    <div class="start">
+      <p>Åtte laks. Én runde rundt Børøya.</p>
+      <button id="start" class="gold" disabled>Laster sjøen …</button>
+      <div id="tip">Hold W eller Gass for å følge ruta. Ta bilde når laksen hopper!</div>
+    </div>
+  </main>
+  <section id="hud" hidden>
+    <div class="panel job"><div class="tag" id="stage"></div><strong id="place"></strong><div id="clue"></div></div>
+    <div class="panel nav"><svg id="arrow" viewBox="0 0 30 30"><path d="M15 1 28 28 15 22 2 28Z"/></svg><span id="distance"></span></div>
+    <div class="controls"><button id="map">Kart</button><button id="pause">Pause</button></div>
+    <button id="radar" aria-label="Åpne kart"><canvas id="small" width="352" height="352"></canvas></button>
+    <div class="panel stats"><img src="laks.svg" alt="Laks"><b id="found">0 / 8</b><span id="time">00:00</span><span id="score">0 p</span></div>
+    <div class="panel dash"><span id="speed">0 knop</span><button id="assist"></button><button id="reset" title="Tilbake til siste laks">Tilbake</button></div>
+    <div id="help">WASD / piltaster · Mellomrom bremser · V styrehjelp · R tilbake · M kart · Dra for å se deg rundt</div>
+    <div id="touch">
+      <div><button data-key="ArrowLeft" aria-label="Babord">◀</button><button data-key="ArrowRight" aria-label="Styrbord">▶</button></div>
+      <div><button data-key="ArrowDown">Bakk</button><button data-key="ArrowUp">Gass</button></div>
+    </div>
+    <div id="note" role="status" hidden></div>
+    <div id="photo" hidden>
+      <div class="frame"></div>
+      <div class="shutter"><div id="timing">Vent på hoppet …</div>
+        <button class="gold" id="shoot">Ta bilde</button>
+        <small>Trykk på knappen eller bruk mellomrom</small>
+      </div>
+    </div>
+  </section>
+  <section id="tour" hidden aria-label="Utsikt fra sjøen">
+    <div class="panel"><span class="tag">Fra sjøen · Pause</span><h2 id="viewTitle"></h2></div>
+    <div class="tourNav"><button id="prevView" aria-label="Forrige utsikt">◀</button>
+      <button id="backMap">Til kartet</button>
+      <button id="nextView" aria-label="Neste utsikt">▶</button></div>
+  </section>
+  <dialog id="dialog" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <section id="chart" hidden>
+      <canvas id="large" width="1260" height="710" aria-label="Børøya med åtte poster, nord opp"></canvas>
+      <small>Gul sirkel viser neste laks. Den røde pila er båten din.</small>
+      <div id="views" aria-label="Se fra sjøen"></div>
+      <div class="photos">
+        <a href="stokmarknes.jpg" target="_blank" rel="noopener"><img alt="Børøybrua sett fra fjellet" src="stokmarknes.jpg" loading="lazy">Børøybrua · 2008</a>
+        <a href="utsikt.jpg" target="_blank" rel="noopener"><img alt="Stokmarknes fra Børøya" src="utsikt.jpg" loading="lazy">Stokmarknes · 2019</a>
+      </div>
+    </section>
+    <section id="instructions" hidden>
+      <p>Følg pila til båten stopper. Trykk på Ta bilde eller mellomrom mens laksen er i lufta. Du får 100 poeng for bildet, opptil 400 i tidsbonus og 100 ekstra for et bilde helt på toppen av hoppet.</p>
+      <p>Hold W eller Gass for å få styrehjelp. A og D overtar roret. Trykk V for å slå hjelpen på igjen. Rygg med S og brems med mellomrom.</p>
+      <p>Dra for å se deg rundt. R tar deg tilbake til siste funn. Trykk M for kart eller Esc for pause.</p>
+    </section>
+    <section id="results" hidden><p id="summary"></p><p id="record"></p>
+      <div id="album"></div><small>Trykk på et bilde for å lagre det.</small>
+    </section>
+    <button class="gold" id="resume">Fortsett</button>
+    <button id="again">Ny runde</button>
+    <button id="openMap">Kart og bilder</button>
+    <details>
+      <summary>Kartdata og bilder</summary>
+      <p>Kyst, veier, broer og bygg © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bidragsytere</a>. <a download href="kart.json">Last ned kartgrunnlag</a> under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+      <p>Bearbeidet terrengmodell © <a href="https://www.kartverket.no/">Kartverket</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Fjellhøydene er fremhevet. Nybygget og merdene er anslått fra kart og <a href="https://norskfisk.no/2026/12/01/norske-lakseslakterier-storre-og-sterkere/">foto av anlegget</a>.</p>
+      <p>Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Stokmarknes_from_Mountains.jpg">Stokmarknes from Mountains</a> © Paul Berzinn, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Utsikt_mot_Stokmarknes.jpg">Utsikt mot Stokmarknes</a> © Orland, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <p>Et uavhengig spill. Laksejakten er oppdiktet. Kartet er bare til spillbruk.</p>
+      <p>Brønnbåtene er modellert etter <a href="https://nordlaks.no/vare-selskapsadresser/">opplysninger fra Nordlaks</a> og <a href="https://batomtaler.skipsrevyen.no/ms-bjorg-pauline/ms-bjorg-pauline/1094327">bilder i Skipsrevyen</a>. Plasseringene i spillet er fiktive.</p>
+    </details>
+    <a class="home" href="/no/projects/finn-laksen/">Til rtl.no</a>
+  </dialog>
+  <footer>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://www.kartverket.no/" target="_blank" rel="noopener">Kartverket</a></footer>
+  <script type="module" src="spill.js"></script>
+</body>
+</html>
