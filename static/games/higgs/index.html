@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Higgs’ Adventures · Tasta, Stavanger</title>
+  <link rel="stylesheet" href="spill.css">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paw" viewBox="0 0 32 32" fill="currentColor" stroke="none">
+    <ellipse cx="11.5" cy="7" rx="3.4" ry="5" transform="rotate(-12 11 7)"/>
+    <ellipse cx="21" cy="7" rx="3.4" ry="5" transform="rotate(12 21 7)"/>
+    <ellipse cx="4.7" cy="15" rx="3.2" ry="4.7" transform="rotate(-22 5 15)"/>
+    <ellipse cx="27.5" cy="15" rx="3.2" ry="4.7" transform="rotate(22 27 15)"/>
+    <path d="M6 25C6 22 11 14 16 14S26 22 26 25Q26 31 19 29Q16 28 13 29Q6 31 6 25"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></symbol>
+  <symbol id="air" viewBox="0 0 24 24"><path d="m2 11 20-9-9 20-2-9zM11 13 22 2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 9q3 3 0 6M20 6q5 6 0 12"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="nose" viewBox="0 0 24 24"><path d="M12 18C10 18 3 12 3 9Q3 5 12 5T21 9C21 12 14 18 12 18ZM8 10l1.5 1M16 10l-1.5 1M12 18v3"/></symbol>
+</svg>
+<canvas id="world"></canvas>
+<main id="cover">
+  <div id="brand">
+    <div class="badge"><svg><use href="#pin"/></svg>Tasta, Stavanger</div>
+    <h1><span>Higgs’</span><span>Adventures</span></h1>
+    <div id="buttons">
+      <button id="play" class="primary"><svg><use href="#paw"/></svg>Start skattejakten</button>
+      <button id="help">Slik spiller du</button>
+    </div>
+  </div>
+</main>
+<div id="hud" hidden>
+  <button id="finds"><svg><use href="#paw"/></svg>Funn <b id="score"></b></button>
+  <div class="badge" id="area"></div>
+  <div id="direction" class="badge" hidden><svg><use href="#air"/></svg><span></span></div>
+  <div id="toast" class="badge" role="status" hidden></div>
+  <div class="badge" id="keys"><span><kbd>WASD</kbd> Gå</span><span><kbd>Shift</kbd> Løp</span><span><kbd>Q E</kbd> Snu</span><span><kbd>M</kbd> Kart</span><span><kbd>V</kbd> Luftfoto</span></div>
+  <div id="stick"><div></div></div>
+  <button id="sniff" class="primary"><svg><use href="#nose"/></svg>Snus <kbd>Mellomrom</kbd></button>
+</div>
+<nav>
+  <button id="audio" class="round" title="Lyd" aria-label="Lyd" aria-pressed="true"><svg><use href="#sound"/></svg></button>
+  <button id="view" class="round" title="Luftfoto (V)" aria-label="Luftfoto" hidden><svg><use href="#air"/></svg></button>
+  <button id="map" class="round" title="Kart (M)" aria-label="Kart" hidden><svg><use href="#fold"/></svg></button>
+  <button id="menu" class="round" title="Pause (Esc)" aria-label="Pause" hidden><svg><use href="#pause"/></svg></button>
+</nav>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-bidragsytere</a> · <a href="https://hoydedata.no/" target="_blank" rel="noopener">© Kartverket</a> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></footer>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<div id="loading"><svg><use href="#paw"/></svg><span>Higgs snuser seg frem …</span></div>
+<script type="module" src="spill.js"></script>
+</body>
+</html>
